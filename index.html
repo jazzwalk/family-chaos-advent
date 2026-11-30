@@ -1,5 +1,11 @@
-<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Chaos Advent</title></head><body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Chaos Advent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: frech, warm, Familienwitz – Family Chaos im Dezember
    IDEA: ein Lebkuchen-Puppenhaus als 3D-Bühne, darunter 24 eingepackte Geschenke
@@ -106,35 +112,9 @@ button.b2:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes aur{to{transform:translateX(-40px) scaleY(1.15)}}
 @media(max-width:600px){.scene{aspect-ratio:4/3}.tile{min-width:54px;font-size:24px}.grid{gap:14px 10px}.art{height:160px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* Switch / alte Browser */
-.scene{height:0;padding-bottom:50%}
-.door{height:0;padding-bottom:100%}
-.grid{grid-template-columns:repeat(6,1fr);grid-gap:16px 14px}
-.cd>*{margin:0 5px 8px}
-.bar>*{margin:0 14px 8px 0}
-.btns>*{margin:0 10px 10px 0}
-.art{background:radial-gradient(circle at 50% 50%,#ffffff70,transparent 58%),var(--c)}
-@media (min-aspect-ratio:4/3) and (min-width:800px){
- html,body{height:100%;overflow:hidden}
- .bunt{height:22px}
- .wrap{max-width:none;height:calc(100vh - 22px);display:grid;grid-template-columns:45% minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"hero grid" "stage grid" "bar grid";grid-column-gap:24px;padding:4px 20px 0}
- .wrap>*{margin:0!important}
- .hero{grid-area:hero}
- h1{font-size:50px}
- .h2{font-size:22px;margin-top:6px}
- .sub,.foot{display:none}
- .cd{margin:8px 0 0}.cd .lab{width:auto;font-size:14px}
- .tile{font-size:18px;min-width:40px;padding:5px 6px 3px}.tile small{font-size:10px}.cd>*{margin:0 3px 6px}
- .cta{min-height:42px;font-size:16px;padding:0 16px}
- .stage{grid-area:stage;align-self:start;margin-top:10px!important}
- .scene{padding-bottom:50%}
- .bar{grid-area:bar;padding:6px 12px 0;align-self:start;margin-top:10px!important}
- .meter b,.stat{font-size:13px}.stat em{font-size:17px}.track{height:12px}
- .msg{font-size:13px;min-height:0}
- .grid{grid-area:grid;grid-gap:12px 10px;align-self:center}
- .tag{font-size:22px}
-}
 </style>
+</head>
+<body>
 <svg class="bunt" id="bunt" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="wrap">
   <header class="hero">
@@ -161,396 +141,253 @@ button.b2:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <script>
 {
-  let star2 = function(cx, cy, R, r, n) {
-    n = n || 5;
-    let d = "";
-    for (let i = 0; i < n * 2; i++) {
-      const a = Math.PI / n * i - Math.PI / 2, q = i % 2 ? r : R;
-      d += (i ? "L" : "M") + (cx + Math.cos(a) * q).toFixed(1) + " " + (cy + Math.sin(a) * q).toFixed(1);
-    }
-    return d + "Z";
-  }, inner2 = function(w) {
-    const p = P[w];
-    if (p.cat) return `<path d="M24 40 L30 12 L46 30 Z M76 40 L70 12 L54 30 Z" fill="#c4c8d2"/><path d="M29 34 L32 20 L40 30Z M71 34 L68 20 L60 30Z" fill="#f2a7bd"/><ellipse cx="50" cy="52" rx="30" ry="26" fill="#cdd1da"/><ellipse cx="39" cy="50" rx="4.5" ry="6" fill="#2a2a30"/><ellipse cx="61" cy="50" rx="4.5" ry="6" fill="#2a2a30"/><circle cx="40" cy="48" r="1.6" fill="#fff"/><circle cx="62" cy="48" r="1.6" fill="#fff"/><path d="M47 59 L53 59 L50 62Z" fill="#e88aa3"/><path d="M50 62 Q46 67 42 64 M50 62 Q54 67 58 64" stroke="#555" stroke-width="1.6" fill="none"/><path d="M22 58 L8 55 M22 62 L9 64 M78 58 L92 55 M78 62 L91 64" stroke="#888" stroke-width="1.3"/><path d="M26 74 Q50 86 74 74" stroke="${p.cat}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="82" r="4" fill="#ffd66b"/>`;
-    const r = p.big ? 27 : 23, cy = p.big ? 44 : 46;
-    return `<path d="M18 100 Q18 74 50 72 Q82 74 82 100Z" fill="${p.shirt}"/>` + (p.long ? `<path d="M${50 - r - 3} ${cy} Q${50 - r - 6} 86 ${50 - r + 4} 84 L${50 + r - 4} 84 Q${50 + r + 6} 86 ${50 + r + 3} ${cy}Z" fill="${p.hair}"/>` : "") + `<circle cx="50" cy="${cy}" r="${r}" fill="#f2c9a0"/><path d="M${50 - r} ${cy - 2} Q${50 - r} ${cy - r - 6} 50 ${cy - r - 4} Q${50 + r} ${cy - r - 6} ${50 + r} ${cy - 2} Q${50 + r / 2} ${cy - r / 2} 50 ${cy - r / 2} Q${50 - r / 2} ${cy - r / 2} ${50 - r} ${cy - 2}Z" fill="${p.hair}"/><circle cx="${50 - r * 0.38}" cy="${cy + 2}" r="${r * 0.27}" fill="#ffffff22" stroke="#222" stroke-width="2.4"/><circle cx="${50 + r * 0.38}" cy="${cy + 2}" r="${r * 0.27}" fill="#ffffff22" stroke="#222" stroke-width="2.4"/><path d="M${50 - r * 0.11} ${cy + 2} H${50 + r * 0.11}" stroke="#222" stroke-width="2.4"/><circle cx="${50 - r * 0.38}" cy="${cy + 2}" r="2.2" fill="#222"/><circle cx="${50 + r * 0.38}" cy="${cy + 2}" r="2.2" fill="#222"/><path d="M${50 - r * 0.3} ${cy + r * 0.5} Q50 ${cy + r * 0.78} ${50 + r * 0.3} ${cy + r * 0.5}" stroke="#8a3b2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="${50 - r * 0.62}" cy="${cy + r * 0.42}" r="3.5" fill="#f59b9b88"/><circle cx="${50 + r * 0.62}" cy="${cy + r * 0.42}" r="3.5" fill="#f59b9b88"/>`;
-  }, face2 = function(w) {
-    const bg = '<circle cx="50" cy="50" r="50" fill="#24306a"/>';
-    if (w === "ALL") return `<svg viewBox="0 0 100 100">${bg}<g transform="translate(4 14) scale(.46)">${inner2("S")}</g><g transform="translate(50 14) scale(.46)">${inner2("R")}</g><g transform="translate(4 52) scale(.46)">${inner2("T")}</g><g transform="translate(50 52) scale(.46)">${inner2("M")}</g></svg>`;
-    return `<svg viewBox="0 0 100 100">${bg}${inner2(w)}</svg>`;
-  }, win2 = function(x, y, w, h, who) {
-    return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffd66b"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#wg)"/><g transform="translate(${x + w / 2 - 23} ${y + h - 46}) scale(.48)">${inner2(who)}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="#fff6e6" stroke-width="5"/><path d="M${x + 4} ${y + h + 2}q8 6 16 0t16 0t16 0t16 0t16 0t16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
-  }, cat2 = function(x, y, w, s, hat) {
-    return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="50" cy="104" rx="38" ry="8" fill="#0003"/><ellipse cx="50" cy="94" rx="34" ry="22" fill="#c4c8d2"/><path d="M80 96 Q106 80 96 54" stroke="#c4c8d2" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="translate(0 -6)">${inner2(w)}</g>${hat ? '<path d="M26 22Q48 -16 78 10L72 22H30z" fill="#e2463c"/><path d="M26 22h50" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="80" cy="8" r="7" fill="#fff"/>' : ""}</g>`;
-  }, flakes2 = function(n, seed, rmin, op) {
-    let f = "";
-    for (let i = 0; i < n; i++) {
-      const x = (i * 137 + seed) % 800, r = rmin + i % 3, d = 7 + i % 6 * 1.3, dl = -(i * 0.53 % d);
-      f += `<circle class="flake" cx="${x}" cy="0" r="${r}" fill="#fff" opacity="${op}" style="animation-duration:${d}s;animation-delay:${dl}s"/>`;
-    }
-    return f;
-  }, tilt2 = function(x, y) {
-    scn.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 5}deg)`;
-    layers.forEach((l) => {
-      const k = +l.dataset.k;
-      l.style.transform = `translate3d(${-x * k}px,${-y * k * 0.6}px,0)`;
-    });
-  }, countdown2 = function() {
-    const n = /* @__PURE__ */ new Date();
-    let tgt, lab, btn = "";
-    if (today === 0) {
-      tgt = new Date(n.getFullYear(), 11, 1);
-      lab = "Bis zum ersten Türchen";
-    } else if (today < 24) {
-      tgt = new Date(n.getFullYear(), 11, today + 1);
-      lab = "Nächstes Türchen in";
-      btn = `<button class="cta" id="cta">Türchen ${today} öffnen</button>`;
-    } else if (today === 24) {
-      $("cd").innerHTML = '<button class="cta" id="cta">Türchen 24 öffnen</button>';
-      return;
-    } else {
-      $("cd").innerHTML = '<span class="lab">Frohe Weihnachten! Alle Türchen sind offen.</span>';
-      return;
-    }
-    let s = Math.max(0, Math.floor((tgt - n) / 1e3));
-    const d = Math.floor(s / 86400);
-    s %= 86400;
-    const T = [[d, "Tage"], [Math.floor(s / 3600), "Std"], [Math.floor(s % 3600 / 60), "Min"], [s % 60, "Sek"]].filter((v, i) => i || v[0] > 0);
-    $("cd").innerHTML = (btn ? btn : "") + `<span class="lab">${lab}</span>` + T.map(([v, l]) => `<div class="tile">${pad(v)}<small>${l}</small></div>`).join("");
-  }, render2 = function() {
-    grid.innerHTML = ORDER.map((n, i) => {
-      const d = D[n - 1], o = st.open.includes(n), c = COLS[i % COLS.length], rb = c[0] === "#f5b301" ? "#e2463c" : i % 2 ? "#fff" : "#ffd66b";
-      return `<button class="door p${i % 4}${o ? " open was" : ""}${n === today && !o ? " today" : ""}" data-n="${n}" style="--c:${c[0]};--l:${c[1]};--d:${c[2]};--rb:${rb}" aria-label="Türchen ${n}${o ? ", offen: " + d[1] : ""}"><span class="box"><span class="in${st.done.includes(n) ? " done" : ""}">${ic(n)}<small>${d[1]}</small><span class="ok">✓</span></span><span class="lid"><span class="f"><span class="rv"></span><span class="rh"></span>${bowSvg}<span class="tag">${n}</span>${free(n) ? "" : lockSvg}</span><span class="b"></span></span></span></button>`;
-    }).join("");
-    $("cOpen").textContent = st.open.length;
-    $("cDone").textContent = st.done.length;
-    const f = $("fill");
-    f.style.width = Math.min(100, st.sus) + "%";
-    f.classList.toggle("hot", st.sus >= 60);
-  }, tone2 = function(f, t, d) {
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.type = "triangle";
-      o.frequency.setValueAtTime(f, ac.currentTime + t);
-      g.gain.setValueAtTime(1e-4, ac.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.18, ac.currentTime + t + 0.02);
-      g.gain.exponentialRampToValueAtTime(1e-4, ac.currentTime + t + d);
-      o.connect(g);
-      g.connect(ac.destination);
-      o.start(ac.currentTime + t);
-      o.stop(ac.currentTime + t + d + 0.05);
-    } catch (e) {
-    }
-  }, meow2 = function() {
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-      o.type = "sawtooth";
-      o.frequency.setValueAtTime(500, t);
-      o.frequency.linearRampToValueAtTime(900, t + 0.15);
-      o.frequency.linearRampToValueAtTime(420, t + 0.5);
-      g.gain.setValueAtTime(1e-4, t);
-      g.gain.exponentialRampToValueAtTime(0.12, t + 0.05);
-      g.gain.exponentialRampToValueAtTime(1e-4, t + 0.55);
-      o.connect(g);
-      g.connect(ac.destination);
-      o.start(t);
-      o.stop(t + 0.6);
-    } catch (e) {
-    }
-  }, confetti2 = function(el) {
-    if (red || !document.body.animate) return;
-    const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const cs = ["#ef4444", "#ffd66b", "#22a06b", "#3b82f6", "#ec4899", "#fff", "#8b5cf6"];
-    for (let i = 0; i < 34; i++) {
-      const p = document.createElement("div");
-      p.className = "cf";
-      p.style.left = cx + "px";
-      p.style.top = cy + "px";
-      p.style.background = cs[i % cs.length];
-      document.body.appendChild(p);
-      const a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 160, dx = Math.cos(a) * v, dy = Math.sin(a) * v - 120;
-      const an = p.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: `translate(${dx}px,${dy + 260}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }], { duration: 1300 + Math.random() * 500, easing: "cubic-bezier(.2,.6,.4,1)" });
-      an.onfinish = () => p.remove();
-    }
-  }, close2 = function() {
-    dlg.classList.remove("on");
-    if (lastN) {
-      const b = grid.querySelector(`[data-n="${lastN}"]`);
-      b && b.focus();
-    }
-  }, show2 = function(n) {
-    const d = D[n - 1], dn = st.done.includes(n), c = colOf(n);
-    lastN = n;
-    card.innerHTML = `<div class="art" style="--c:${c[0]}">${ic(n)}<div class="fc">${face2(d[0])}</div><div class="dn">${n}. Dez</div></div><div class="who">${P[d[0]].n}</div><h2 id="dT">${d[1]}</h2><p>${d[2]}</p><div class="task"><b>Familien-Aufgabe</b><br>${d[3]}</div><div class="btns"><button class="b2 main" id="bDone">${dn ? "Doch nicht erledigt" : "Aufgabe erledigt"}</button><button class="b2" id="bX">Schließen</button></div>`;
-    dlg.classList.add("on");
-    $("bX").onclick = close2;
-    $("bDone").onclick = () => {
-      if (dn) st.done = st.done.filter((x) => x !== n);
-      else {
-        st.done.push(n);
-        jingle();
-        confetti2($("bDone"));
-      }
-      save();
-      render2();
-      show2(n);
-    };
-    $("bX").focus();
-  }, locked2 = function(n) {
-    lastN = n;
-    const c = colOf(n);
-    if (st.peek) {
-      card.innerHTML = `<div class="art" style="--c:${c[0]}"><svg viewBox="0 0 100 100">${inner2("Nelli")}</svg><div class="dn">${n}. Dez</div></div><div class="who">Türchen ${n}</div><h2 id="dT">Die Katzen passen auf!</h2><p>Du hast schon einmal heimlich geguckt – bei Türchen ${st.peek}. Mehr gibt es nicht: Nelli sitzt jetzt vor dem Kalender und faucht. Dieses Türchen geht erst am ${n}. Dezember auf.</p><div class="btns"><button class="b2 main" id="bX">Okay, ich warte</button></div>`;
-      dlg.classList.add("on");
-      $("bX").onclick = close2;
-      $("bX").focus();
-      return;
-    }
-    card.innerHTML = `<div class="art" style="--c:${c[0]}"><svg viewBox="0 0 100 100">${inner2("Mogli")}</svg><div class="dn">${n}. Dez</div></div><div class="who">Türchen ${n}</div><h2 id="dT">Noch zu!</h2><p>Dieses Türchen ist erst am ${n}. Dezember dran. Natürlich könntest du heimlich gucken … aber das geht nur ein einziges Mal. Und die Katzen sehen alles.</p><div class="btns"><button class="b2 red" id="bPeek">Heimlich gucken</button><button class="b2" id="bX">Brav warten</button></div>`;
-    dlg.classList.add("on");
-    $("bX").onclick = () => {
-      msg("Brav! S: „Oh, ihr wartet? Dann hab ich ja meine Ruhe.“");
-      close2();
-    };
-    $("bPeek").onclick = () => {
-      const p = PETZE[Math.floor(Math.random() * 4)];
-      meow2();
-      st.sus = p[0] === "Nala" ? 35 : 90;
-      st.peek = n;
-      msg(p[1] + " Mehr Vorgucken geht nicht.");
-      if (!st.open.includes(n)) st.open.push(n);
-      save();
-      close2();
-      const bb = grid.querySelector(`[data-n="${n}"]`);
-      bb.classList.add("open");
-      setTimeout(() => {
-        render2();
-        show2(n);
-      }, 900);
-    };
-    $("bPeek").focus();
-  };
-  var star = star2, inner = inner2, face = face2, win = win2, cat = cat2, flakes = flakes2, tilt = tilt2, countdown = countdown2, render = render2, tone = tone2, meow = meow2, confetti = confetti2, close = close2, show = show2, locked = locked2;
-  const P = {
-    S: { n: "S (Papa)", hair: "#3d3d44", shirt: "#3b6fd8" },
-    R: { n: "R (Mama)", hair: "#7a4a2a", shirt: "#f28cb8", long: 1 },
-    T: { n: "T", hair: "#6b4226", shirt: "#e0453a" },
-    M: { n: "M", hair: "#b07d4c", shirt: "#22337a", big: 1 },
-    Nia: { n: "Nia", cat: "#ff7fb5" },
-    Nelli: { n: "Nelli", cat: "#e63a3a" },
-    Nala: { n: "Nala", cat: "#ffd23f" },
-    Mogli: { n: "Mogli", cat: "#3fa0ff" },
-    ALL: { n: "Alle zusammen" }
-  };
-  const D = [
-    ["Mogli", "6 Uhr. MIAU.", "Mogli miaut pünktlich um 6 Uhr, als wüsste er, dass heute der Advent beginnt. S zieht sich die Decke über den Kopf: „Oh nee, ich hab meine Ruhe.“ Hat er nicht.", "Wer heute zuerst wach ist, macht für alle Kakao."],
-    ["T", "AUA! Lego!", "Unter dem Adventskranz liegt ein einzelner Legostein. R findet ihn barfuß. Das ganze Haus hört es. T behauptet, der Stein sei „Deko“.", "5-Minuten-Lego-Blitz: T gegen M, wer räumt mehr Steine weg?"],
-    ["Nia", "Teig-Diebin", "R backt Plätzchen. Nia sitzt auf der Arbeitsplatte und ist sehr unschuldig. Ein Stern aus Teig fehlt. Nia hat einen Stern am Schnurrbart.", "Plätzchen backen. M bewertet: Bäh, geht so oder FEIN?"],
-    ["S", "Lichterketten-Knoten", "S holt die Lichterkette aus dem Keller. Sie ist ein einziger Knoten. Nach 40 Minuten leuchtet sie – aber nur die Hälfte. „Nächste Woche kauf ich eine neue.“", "Lichterkette gemeinsam entwirren und aufhängen."],
-    ["M", "Stiefel-Alarm", "Morgen kommt der Nikolaus. Ms Fußballschuhe sind voller Schlamm. T stellt seine Stiefel extra groß hin, „damit mehr reinpasst“.", "Stiefel putzen – wessen Stiefel glänzt am meisten?"],
-    ["M", "KETCHUP!", "Nikolausmorgen. In Ms Stiefel: Schokolade, Mandarinen und ein Zettel. M liest vor und ruft beim Frühstück trotzdem: „KETCHUP!“ Zum Nikolaus-Zopf.", "Nikolausfrühstück – mit Ketchup, wenn es unbedingt sein muss."],
-    ["T", "DING DONG!", "Es klingelt. Und klingelt. Und klingelt. Am Ende sitzen sechs Freunde in den Kinderzimmern und die Plätzchendose ist leer. R: „Schon wieder?!“", "Freunde einladen und zusammen Plätzchen naschen."],
-    ["R", "Das lange Telefonat", "R telefoniert im Liegestuhl mit einer Freundin. Über Geschenke. 90 Minuten. Freifahrt für T und M! Aber diesmal basteln sie … wirklich.", "Weihnachtskarten für Oma, Freunde oder die Lehrerin schreiben."],
-    ["Nelli", "Die Kugel-Jagd", "Nelli jagt Nia durchs Wohnzimmer, einmal um den Sessel, einmal durch die Deko-Kiste. Eine Kugel rollt unters Sofa. Nala schaut zu und versteht nichts.", "Eine neue Baumkugel oder einen Anhänger selbst basteln."],
-    ["T", "Physik! Ehrlich!", "„Das ist Mark Rober, da lernen wir was über Schneeflocken!“ Diesmal stimmt es sogar. S ist verwirrt.", "Papier-Schneeflocken falten und ans Fenster kleben."],
-    ["Nala", "40 Mützen", "Nala ist über Mamas iPad gelaufen. Unterwegs: 40 Weihnachtsmützen für Katzen. S schaut Nala lange an. Nala schaut zurück. Nala denkt an nichts.", "Katzen-Verwöhntag: Leckerli und eine extra Kuschelrunde."],
-    ["ALL", "Die Familienband", "T am Schlagzeug, M an der Gitarre, S am E-Piano im Keller. R singt mit. Die Katzen fliehen in den Garten. Es klingt … laut. Und schön.", "Familienkonzert mit einem Weihnachtslied."],
-    ["ALL", "Stromausfall", "Alles dunkel. Kein Fernseher, kein WLAN, kein Fußball. Nur Kerzen und ein Kartenspiel. Nach einer Stunde will keiner, dass der Strom wiederkommt.", "Spieleabend ganz ohne Bildschirm."],
-    ["T", "Dampfnudel-Rekord", "R macht Dampfnudeln. T schafft drei. Dann vier. M sagt nichts – und isst weiter. Das ist fast ein „fein“.", "Jeder darf sich ein Lieblingsessen für die Woche wünschen."],
-    ["S", "Aufgerafft?", "S wollte heute zum Tennis. Dann war es draußen kalt. Und der Sessel so warm. „Nächste Woche bestimmt.“ Nelli liegt schon auf seinem Schoß.", "Winterspaziergang – alle vier, auch S."],
-    ["M", "Wo ist Fuffi?", "Fuffi und Wanders sind weg! Die Jungs suchen das ganze Haus ab. Gefunden im Schrank im Schlafzimmer – direkt neben verdächtig eingepackten Paketen. Schnell wieder zu!", "Kuscheltier-Verstecken: eins versteckt, alle suchen."],
-    ["M", "Der Wunschzettel", "M wünscht sich ein Raumschiff aus Lego mit 7000 Teilen. T wünscht sich „alles mit Spider-Man“. S rechnet. Dann rechnet er nochmal.", "Wunschzettel malen und an den Kühlschrank hängen."],
-    ["R", "Dorfnachrichten", "Nachbarin N klingelt am Gartentor. Neues vom Bäcker, von der Kerwe und vom Weihnachtsmarkt. R kommt nach einer Stunde zurück, der Tee ist kalt.", "Den Nachbarn eine kleine Tüte Plätzchen bringen."],
-    ["S", "Eingepackt", "S packt Geschenke ein. Viel Klebeband. Sehr viel Klebeband. Plötzlich bewegt sich ein Paket: Nelli war mit drin.", "Geschenke einpacken – mit Weihnachtsmusik."],
-    ["ALL", "Bad-Frieden", "„Das ist MEIN Handtuch!“ – „Ich war zuerst am Waschbecken!“ Dann ein Wunder: Die Jungs putzen nebeneinander Zähne und grinsen sich im Spiegel an. Streit-Balken: null.", "Jeder macht jedem in der Familie ein Kompliment."],
-    ["T", "Kürzester Tag", "Um halb fünf ist es dunkel. Perfekt: Heute ist Filmabend mit einem Heldenfilm. T hat schon die Kissenburg auf dem Sofa gebaut.", "Filmabend mit Popcorn und Decken."],
-    ["Mogli", "Katze im Baum", "Der Baum steht. Die Kugeln hängen. Ganz oben, wo der Stern hin soll, schläft Mogli. Niemand traut sich, ihn zu wecken.", "Gemeinsam den Weihnachtsbaum schmücken."],
-    ["R", "Nur noch eine Mail", "R hat den Großeinkauf ausgepackt, die Küche ist voll. S: „Ich komm gleich, nur noch eine Mail.“ T und M schneiden schon Gurken. Ein Weihnachtswunder.", "Alle helfen in der Küche – jeder bekommt eine Aufgabe."],
-    ["ALL", "Das ist FEIN!", "Heiligabend. Alle Handys liegen in der Schublade – auch die von S und R! Die Katzen tragen (eine) Mütze. Beim Essen sagt M: „Das ist FEIN!“ R strahlt heller als der Baum.", "Ein Familienfoto machen. Frohe Weihnachten!"]
-  ];
-  const ORDER = [13, 4, 20, 9, 1, 17, 23, 7, 11, 3, 15, 22, 6, 19, 2, 10, 24, 8, 14, 5, 18, 12, 21, 16];
-  const COLS = [["#ef4444", "#ff8a8a", "#a82727"], ["#22a06b", "#52d6a0", "#156b47"], ["#3b82f6", "#86b6ff", "#2559b0"], ["#f5b301", "#ffd966", "#a87b00"], ["#ec4899", "#ff98cc", "#a32a66"], ["#f97316", "#ffab6e", "#b04d0a"], ["#14b8a6", "#62e2d4", "#0d7f73"], ["#8b5cf6", "#bba1ff", "#5b35b5"]];
-  const K = "fc-advent-2026";
-  let st = { open: [], done: [], sus: 0 };
-  try {
-    const s = JSON.parse(localStorage.getItem(K));
-    if (s) st = Object.assign(st, s);
-  } catch (e) {
-  }
-  const save = () => {
-    try {
-      localStorage.setItem(K, JSON.stringify(st));
-    } catch (e) {
-    }
-  };
-  const $ = (id) => document.getElementById(id);
-  const sh = '<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0004"/>';
-  const tx = (x, y, s, c, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${s}" fill="${c}">${t}</text>`;
-  const IC = [
-    () => sh + '<path d="M38 26q-6-8 0-14M50 24q-6-8 0-14M62 26q-6-8 0-14" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M72 48a11 11 0 0 1 0 22" stroke="#c0392b" stroke-width="8" fill="none"/><path d="M24 38h50v34a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16z" fill="#e2463c"/><path d="M28 42h7v40a16 16 0 0 1-7-10z" fill="#fff" opacity=".25"/><ellipse cx="49" cy="38" rx="25" ry="7" fill="#6b3a1f"/><circle cx="41" cy="36" r="6" fill="#fff"/><circle cx="55" cy="35" r="6" fill="#ffd1e6"/><path d="M33 62l6-6 6 6 6-6 6 6 6-6" stroke="#fff" stroke-width="3.5" fill="none"/>',
-    () => sh + '<rect x="12" y="40" width="76" height="40" rx="5" fill="#e2463c"/><rect x="12" y="40" width="76" height="10" rx="5" fill="#ff7a6e"/>' + [20, 38, 56, 74].map((x) => `<rect x="${x - 2}" y="29" width="13" height="14" rx="3" fill="#ff7a6e"/><rect x="${x - 2}" y="29" width="13" height="4" rx="2" fill="#ffb3aa"/>`).join("") + `<path d="${star2(78, 18, 18, 9, 8)}" fill="#ffd66b" stroke="#fff" stroke-width="2"/>` + tx(78, 22, 10, "#c0392b", "AUA"),
-    () => sh + `<path d="${star2(50, 50, 42, 20)}" fill="#c47a2c"/><path d="${star2(50, 48, 40, 19)}" fill="#e0a04f"/><path d="${star2(50, 48, 32, 15)}" fill="#fff"/><path d="${star2(50, 48, 26, 12)}" fill="#ffb3d1"/>` + [[42, 42, "#3b82f6"], [56, 46, "#22a06b"], [46, 56, "#f5b301"], [54, 38, "#e2463c"], [60, 56, "#8b5cf6"]].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="7" height="3" rx="1.5" fill="${c}" transform="rotate(35 ${x} ${y})"/>`).join(""),
-    () => '<path d="M4 26Q50 62 96 26" stroke="#2a2a2a" stroke-width="3" fill="none"/>' + [[14, 32, "#ff5a4e"], [31, 42, "#ffd66b"], [50, 45, "#4fd18b"], [69, 42, "#5ab0ff"], [86, 32, "#ff7fb5"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y + 12}" r="16" fill="${c}" opacity=".25"/><rect x="${x - 3.5}" y="${y - 2}" width="7" height="7" fill="#555"/><ellipse cx="${x}" cy="${y + 12}" rx="7" ry="10" fill="${c}"/><ellipse cx="${x - 2}" cy="${y + 8}" rx="2" ry="4" fill="#fff9"/>`).join("") + '<path d="M28 78q10-14 20 0t20 0q-10 14-20 0t-20 0" stroke="#2a2a2a" stroke-width="3" fill="none"/>' + tx(50, 98, 10, "#fff", "KNOTEN"),
-    () => sh + '<rect x="40" y="4" width="18" height="20" rx="3" fill="#3b82f6"/><path d="M49 4v20M40 13h18" stroke="#ffd66b" stroke-width="3"/><circle cx="62" cy="16" r="8" fill="#f97316"/><path d="M30 30h30v36h18a10 10 0 0 1 10 10v10H30z" fill="#e2463c"/><path d="M33 34h7v52h-7z" fill="#fff" opacity=".22"/><rect x="24" y="20" width="44" height="17" rx="8.5" fill="#fff"/><circle cx="32" cy="26" r="3" fill="#e8eef9"/><circle cx="48" cy="30" r="3" fill="#e8eef9"/><circle cx="60" cy="25" r="3" fill="#e8eef9"/>',
-    () => sh + '<path d="M38 22h24l4 12c6 4 8 10 8 16v30a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V50c0-6 2-12 8-16z" fill="#e2463c"/><rect x="40" y="10" width="20" height="14" rx="3" fill="#fff"/><rect x="47" y="4" width="6" height="8" rx="2" fill="#fff"/><rect x="29" y="52" width="42" height="20" rx="4" fill="#ffd66b"/>' + tx(50, 66, 7.5, "#c0392b", "KETCHUP") + '<path d="M31 40c0-4 2-6 4-6v40h-4z" fill="#fff" opacity=".3"/><path d="M80 22l7-7M84 34h9M74 12l2-8" stroke="#ffd66b" stroke-width="4" stroke-linecap="round"/>',
-    () => '<rect x="30" y="16" width="40" height="62" rx="12" fill="#ffd66b" stroke="#c48a10" stroke-width="3"/><circle cx="50" cy="40" r="12" fill="#fff"/><circle cx="50" cy="40" r="7" fill="#e2463c"/><rect x="38" y="58" width="24" height="10" rx="2" fill="#fff"/><path d="M80 30q8 10 0 20M88 24q12 16 0 32M20 30q-8 10 0 20M12 24q-12 16 0 32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>' + tx(50, 96, 13, "#fff", "DING DONG"),
-    () => '<rect x="18" y="24" width="38" height="66" rx="7" fill="#2a2a3a"/><rect x="22" y="32" width="30" height="48" rx="3" fill="#ff7fb5"/><circle cx="37" cy="85" r="2.5" fill="#666"/><path d="M37 66l-9-9a5.5 5.5 0 0 1 9-7a5.5 5.5 0 0 1 9 7z" fill="#fff"/>' + tx(37, 76, 9, "#fff", "90 min") + '<path d="M58 8h32a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H74l-8 8v-8h-8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#fff"/>' + tx(74, 28, 11, "#b8457e", "bla bla"),
-    () => sh + `<path d="M50 4v10" stroke="#ffd66b" stroke-width="3"/><rect x="42" y="13" width="16" height="10" rx="2" fill="#ffd66b"/><circle cx="50" cy="56" r="34" fill="#8b5cf6"/><path d="M17 48q33 12 66 0M18 64q32 12 64 0" stroke="#ffd66b" stroke-width="5" fill="none"/><path d="${star2(50, 56, 8, 3.5)}" fill="#fff"/><ellipse cx="35" cy="40" rx="7" ry="11" fill="#fff" opacity=".4" transform="rotate(30 35 40)"/><g fill="#fff" opacity=".85"><ellipse cx="78" cy="88" rx="4" ry="3"/><circle cx="73" cy="83" r="1.6"/><circle cx="77" cy="81" r="1.6"/><circle cx="82" cy="82" r="1.6"/></g>`,
-    () => '<circle cx="50" cy="50" r="44" fill="#fff" opacity=".15"/>' + [0, 60, 120, 180, 240, 300].map((a) => `<g transform="rotate(${a} 50 50)"><path d="M50 50V10M50 22l-9-8M50 22l9-8M50 35l-7-6M50 35l7-6" stroke="#e8f6ff" stroke-width="5" stroke-linecap="round" fill="none"/></g>`).join("") + '<circle cx="50" cy="50" r="8" fill="#fff"/>',
-    () => `<g transform="translate(0 8)">${inner2("Nala")}</g><path d="M26 30Q48 -4 76 20L72 32H30z" fill="#e2463c"/><path d="M26 32h50" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="78" cy="18" r="7" fill="#fff"/>` + tx(84, 98, 18, "#fff", "x40"),
-    () => sh + '<path d="M16 46v30c0 6 15 10 34 10s34-4 34-10V46c0 6-15 10-34 10S16 52 16 46z" fill="#e2463c"/><path d="M18 52l12 30M36 56l12 30M54 56l12 30M72 54l10 26" stroke="#ffd66b" stroke-width="3"/><ellipse cx="50" cy="46" rx="34" ry="10" fill="#f4f7ff" stroke="#c9cfe0" stroke-width="2"/><path d="M22 12l30 30M80 10L54 40" stroke="#d9a21c" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="12" r="5" fill="#fff"/><circle cx="80" cy="10" r="5" fill="#fff"/><path d="M88 22v16a5 4 0 1 1-3-4V20l9-3v4z" fill="#fff"/><path d="M10 26v12a4 3 0 1 1-3-3V24z" fill="#fff"/>',
-    () => sh + '<circle cx="74" cy="26" r="22" fill="#ffd66b" opacity=".25"/><rect x="66" y="40" width="16" height="48" rx="3" fill="#fff4d6"/><path d="M74 40v-6" stroke="#333" stroke-width="2"/><path d="M74 12q9 11 0 22q-9-11 0-22z" fill="#ffb43c"/><path d="M74 21q4 6 0 11q-4-5 0-11z" fill="#fff6c8"/><g transform="rotate(-14 26 72)"><rect x="12" y="56" width="26" height="36" rx="4" fill="#e2463c" stroke="#fff" stroke-width="3"/></g><g transform="rotate(3 44 72)"><rect x="30" y="54" width="26" height="36" rx="4" fill="#3b82f6" stroke="#fff" stroke-width="3"/></g>' + tx(43, 77, 14, "#fff", "+4"),
-    () => sh + '<path d="M40 22q-5-6 0-12M56 20q-5-6 0-12" stroke="#fff" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 58h80a40 30 0 0 1-80 0z" fill="#3b82f6"/><path d="M14 66h72" stroke="#86b6ff" stroke-width="4" stroke-dasharray="6 6"/><circle cx="31" cy="50" r="14" fill="#fff6e6"/><circle cx="69" cy="50" r="14" fill="#fff6e6"/><circle cx="50" cy="40" r="15" fill="#fffaf0"/><path d="M12 58h76" stroke="#ffe08a" stroke-width="9" stroke-linecap="round"/><ellipse cx="46" cy="34" rx="5" ry="3" fill="#fff"/>' + tx(84, 24, 15, "#fff", "4x"),
-    () => '<g transform="rotate(-35 50 46)"><ellipse cx="50" cy="32" rx="22" ry="28" fill="#ffffff22" stroke="#3b82f6" stroke-width="6"/><path d="M50 6v52M30 32h40M34 18h32M34 46h32M40 7v50M60 7v50" stroke="#fff" stroke-width="1.5" opacity=".85"/><rect x="46" y="60" width="8" height="32" rx="3" fill="#2a2a3a"/></g><circle cx="76" cy="76" r="12" fill="#d4ff3f"/><path d="M65 72q11 7 22 0" stroke="#fff" stroke-width="2" fill="none"/>' + tx(80, 26, 18, "#fff", "zZz"),
-    () => '<ellipse cx="20" cy="50" rx="12" ry="25" fill="#8a5a33" transform="rotate(18 20 50)"/><ellipse cx="80" cy="50" rx="12" ry="25" fill="#8a5a33" transform="rotate(-18 80 50)"/><ellipse cx="50" cy="52" rx="30" ry="29" fill="#d9a066"/><ellipse cx="50" cy="67" rx="17" ry="13" fill="#f3d2a6"/><ellipse cx="50" cy="60" rx="6.5" ry="5" fill="#2a2a2a"/><circle cx="39" cy="45" r="4.5" fill="#2a2a2a"/><circle cx="61" cy="45" r="4.5" fill="#2a2a2a"/><circle cx="40" cy="44" r="1.5" fill="#fff"/><circle cx="62" cy="44" r="1.5" fill="#fff"/><path d="M43 71q7 5 14 0" stroke="#2a2a2a" stroke-width="2.5" fill="none"/><path d="M50 73v7" stroke="#ff7fb5" stroke-width="6" stroke-linecap="round"/>' + tx(88, 24, 26, "#fff", "?"),
-    () => '<g transform="rotate(-6 46 50)"><rect x="18" y="8" width="56" height="82" rx="4" fill="#fff"/><path d="M26 20h32M26 30h40M26 40h24" stroke="#8b9bd6" stroke-width="3"/><path d="M46 50q9 11 5 28h-10q-4-17 5-28z" fill="#f4f7ff" stroke="#3b82f6" stroke-width="2.5"/><circle cx="46" cy="63" r="3.5" fill="#3b82f6"/><path d="M41 78l-6 7M51 78l6 7" stroke="#e2463c" stroke-width="3.5"/></g><rect x="70" y="44" width="9" height="42" rx="2" fill="#ffd66b" transform="rotate(25 74 65)"/>' + tx(80, 22, 13, "#fff", "7000!"),
-    () => sh + `<circle cx="40" cy="30" r="9" fill="#d9903d"/><circle cx="58" cy="28" r="9" fill="#e0a04f"/><path d="M24 34h52l-4 56H28z" fill="#c98a4b"/><path d="M24 34h52l-2 10H26z" fill="#a86d34"/><path d="${star2(50, 66, 14, 6.5)}" fill="#ffd66b"/><path d="M50 40l-12-8v14zM50 40l12-8v14z" fill="#e2463c"/><circle cx="50" cy="40" r="4.5" fill="#c0392b"/>`,
-    () => '<path d="M38 32l6-16 8 14zM62 32l-6-16-8 14z" fill="#c4c8d2"/><ellipse cx="50" cy="34" rx="16" ry="8" fill="#cdd1da"/><circle cx="44" cy="32" r="2.5" fill="#222"/><circle cx="56" cy="32" r="2.5" fill="#222"/>' + sh + '<rect x="18" y="36" width="64" height="52" rx="5" fill="#22a06b"/><rect x="44" y="36" width="12" height="52" fill="#ffd66b"/><rect x="10" y="22" width="72" height="12" rx="4" fill="#2fbf80" transform="rotate(-16 10 34)"/><path d="M22 52l20 10M60 74l18-12M24 78l14-6" stroke="#eef" stroke-width="6" opacity=".85"/>',
-    () => '<g transform="rotate(-28 50 50)"><rect x="46" y="22" width="8" height="66" rx="4" fill="#3b82f6"/><rect x="44" y="10" width="12" height="17" rx="3" fill="#fff"/></g><g transform="rotate(28 50 50)"><rect x="46" y="22" width="8" height="66" rx="4" fill="#e2463c"/><rect x="44" y="10" width="12" height="17" rx="3" fill="#fff"/></g><path d="M50 96l-13-13a8 8 0 0 1 13-10a8 8 0 0 1 13 10z" fill="#ff7fb5"/><circle cx="20" cy="22" r="6" fill="#fff" opacity=".6"/><circle cx="82" cy="30" r="4" fill="#fff" opacity=".6"/><circle cx="76" cy="16" r="3" fill="#fff" opacity=".6"/>',
-    () => sh + [[30, 32], [42, 22], [56, 24], [68, 32], [36, 40], [50, 34], [64, 42], [48, 14]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#fff8e1"/><circle cx="${x - 3}" cy="${y - 3}" r="4" fill="#ffe7a0"/>`).join("") + '<path d="M22 40h56l-8 50H30z" fill="#fff"/><path d="M29 40h9l-1 50h-6zM46 40h8v50h-8zM62 40h9l-6 50h-4z" fill="#e2463c"/>' + tx(50, 72, 11, "#2a1d3a", "FILM"),
-    () => '<path d="M50 22l30 40H20z" fill="#22a06b"/><path d="M50 38l38 50H12z" fill="#1d8a5a"/><rect x="44" y="88" width="12" height="9" fill="#7a4a2a"/>' + [[38, 54, "#e2463c"], [62, 58, "#ffd66b"], [32, 76, "#3b82f6"], [54, 72, "#ff7fb5"], [72, 80, "#e2463c"], [46, 64, "#fff"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`).join("") + `<g transform="translate(31 -6) scale(.38)">${inner2("Mogli")}</g>` + tx(82, 16, 13, "#fff", "zZz"),
-    () => sh + '<rect x="10" y="52" width="80" height="34" rx="8" fill="#c98a4b"/><circle cx="82" cy="69" r="4" fill="#a86d34"/><rect x="12" y="30" width="46" height="17" rx="8.5" fill="#2e8b3e"/><path d="M18 36h4M30 40h4M42 35h4" stroke="#7fcf6e" stroke-width="2"/>' + [[28, 66], [46, 72], [62, 64], [38, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#2e8b3e"/><circle cx="${x}" cy="${y}" r="6.5" fill="#c8f0a0"/><circle cx="${x - 2}" cy="${y - 1}" r="1" fill="#7aa85a"/><circle cx="${x + 2}" cy="${y + 1}" r="1" fill="#7aa85a"/>`).join("") + '<path d="M60 22l28-8 2 8-28 8z" fill="#dfe6f0"/><rect x="84" y="10" width="14" height="8" rx="3" fill="#2a2a3a" transform="rotate(-16 91 14)"/>',
-    () => '<rect x="6" y="18" width="88" height="66" rx="7" fill="#ffd66b" stroke="#c48a10" stroke-width="3"/><rect x="13" y="25" width="74" height="52" rx="3" fill="#24306a"/>' + [["S", 13], ["R", 31.5], ["T", 50], ["M", 68.5]].map(([w, x]) => `<g transform="translate(${x} 38) scale(.185)">${inner2(w)}</g>`).join("") + `<path d="${star2(84, 16, 13, 5.5)}" fill="#fff"/><path d="M24 32l-4-4a2.5 2.5 0 0 1 4-3a2.5 2.5 0 0 1 4 3z" fill="#ff7fb5"/>` + tx(50, 98, 12, "#fff", "FEIN!")
-  ];
-  const ic = (n) => `<svg viewBox="0 0 100 100" aria-hidden="true">${IC[n - 1]()}</svg>`;
-  (function() {
-    let s = '<path d="M0 6Q300 30 600 8T1200 6" stroke="#ffffff55" stroke-width="2" fill="none"/>';
-    const fc = ["#ef4444", "#ffd66b", "#22a06b", "#3b82f6", "#ec4899", "#f97316", "#14b8a6", "#8b5cf6"];
-    for (let i = 0; i < 40; i++) {
-      const x = i * 30 + 4, y = 6 + Math.sin(i / 39 * Math.PI * 2) * -1 + (i < 20 ? i * 0.9 : (39 - i) * 0.9) * 0.5;
-      s += `<path d="M${x} ${y}h24l-12 ${22 + i % 3 * 4}z" fill="${fc[i % 8]}"/>`;
-    }
-    $("bunt").innerHTML = s;
-  })();
-  $("ttl").innerHTML = "Family Chaos".split("").map((c, i) => c === " " ? '<span class="sp"></span>' : `<span class="l" aria-hidden="true" style="animation-delay:${i * 0.12}s">${c}</span>`).join("");
-  const SV = (c) => `<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">${c}</svg>`;
-  const L_BACK = SV(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f2c"/><stop offset=".6" stop-color="#2b2a78"/><stop offset="1" stop-color="#4a3a8f"/></linearGradient><linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#4fd18b" stop-opacity="0"/><stop offset=".3" stop-color="#4fd18b"/><stop offset=".6" stop-color="#5ab0ff"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></linearGradient><radialGradient id="mg"><stop offset="0" stop-color="#fff4d0" stop-opacity=".6"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></radialGradient></defs>
+const P={S:{n:'S (Papa)',hair:'#3d3d44',shirt:'#3b6fd8'},R:{n:'R (Mama)',hair:'#7a4a2a',shirt:'#f28cb8',long:1},T:{n:'T',hair:'#6b4226',shirt:'#e0453a'},M:{n:'M',hair:'#b07d4c',shirt:'#22337a',big:1},
+Nia:{n:'Nia',cat:'#ff7fb5'},Nelli:{n:'Nelli',cat:'#e63a3a'},Nala:{n:'Nala',cat:'#ffd23f'},Mogli:{n:'Mogli',cat:'#3fa0ff'},ALL:{n:'Alle zusammen'}};
+
+const D=[
+['Mogli','6 Uhr. MIAU.','Mogli miaut pünktlich um 6 Uhr, als wüsste er, dass heute der Advent beginnt. S zieht sich die Decke über den Kopf: „Oh nee, ich hab meine Ruhe.“ Hat er nicht.','Wer heute zuerst wach ist, macht für alle Kakao.'],
+['T','AUA! Lego!','Unter dem Adventskranz liegt ein einzelner Legostein. R findet ihn barfuß. Das ganze Haus hört es. T behauptet, der Stein sei „Deko“.','5-Minuten-Lego-Blitz: T gegen M, wer räumt mehr Steine weg?'],
+['Nia','Teig-Diebin','R backt Plätzchen. Nia sitzt auf der Arbeitsplatte und ist sehr unschuldig. Ein Stern aus Teig fehlt. Nia hat einen Stern am Schnurrbart.','Plätzchen backen. M bewertet: Bäh, geht so oder FEIN?'],
+['S','Lichterketten-Knoten','S holt die Lichterkette aus dem Keller. Sie ist ein einziger Knoten. Nach 40 Minuten leuchtet sie – aber nur die Hälfte. „Nächste Woche kauf ich eine neue.“','Lichterkette gemeinsam entwirren und aufhängen.'],
+['M','Stiefel-Alarm','Morgen kommt der Nikolaus. Ms Fußballschuhe sind voller Schlamm. T stellt seine Stiefel extra groß hin, „damit mehr reinpasst“.','Stiefel putzen – wessen Stiefel glänzt am meisten?'],
+['M','KETCHUP!','Nikolausmorgen. In Ms Stiefel: Schokolade, Mandarinen und ein Zettel. M liest vor und ruft beim Frühstück trotzdem: „KETCHUP!“ Zum Nikolaus-Zopf.','Nikolausfrühstück – mit Ketchup, wenn es unbedingt sein muss.'],
+['T','DING DONG!','Es klingelt. Und klingelt. Und klingelt. Am Ende sitzen sechs Freunde in den Kinderzimmern und die Plätzchendose ist leer. R: „Schon wieder?!“','Freunde einladen und zusammen Plätzchen naschen.'],
+['R','Das lange Telefonat','R telefoniert im Liegestuhl mit einer Freundin. Über Geschenke. 90 Minuten. Freifahrt für T und M! Aber diesmal basteln sie … wirklich.','Weihnachtskarten für Oma, Freunde oder die Lehrerin schreiben.'],
+['Nelli','Die Kugel-Jagd','Nelli jagt Nia durchs Wohnzimmer, einmal um den Sessel, einmal durch die Deko-Kiste. Eine Kugel rollt unters Sofa. Nala schaut zu und versteht nichts.','Eine neue Baumkugel oder einen Anhänger selbst basteln.'],
+['T','Physik! Ehrlich!','„Das ist Mark Rober, da lernen wir was über Schneeflocken!“ Diesmal stimmt es sogar. S ist verwirrt.','Papier-Schneeflocken falten und ans Fenster kleben.'],
+['Nala','40 Mützen','Nala ist über Mamas iPad gelaufen. Unterwegs: 40 Weihnachtsmützen für Katzen. S schaut Nala lange an. Nala schaut zurück. Nala denkt an nichts.','Katzen-Verwöhntag: Leckerli und eine extra Kuschelrunde.'],
+['ALL','Die Familienband','T am Schlagzeug, M an der Gitarre, S am E-Piano im Keller. R singt mit. Die Katzen fliehen in den Garten. Es klingt … laut. Und schön.','Familienkonzert mit einem Weihnachtslied.'],
+['ALL','Stromausfall','Alles dunkel. Kein Fernseher, kein WLAN, kein Fußball. Nur Kerzen und ein Kartenspiel. Nach einer Stunde will keiner, dass der Strom wiederkommt.','Spieleabend ganz ohne Bildschirm.'],
+['T','Dampfnudel-Rekord','R macht Dampfnudeln. T schafft drei. Dann vier. M sagt nichts – und isst weiter. Das ist fast ein „fein“.','Jeder darf sich ein Lieblingsessen für die Woche wünschen.'],
+['S','Aufgerafft?','S wollte heute zum Tennis. Dann war es draußen kalt. Und der Sessel so warm. „Nächste Woche bestimmt.“ Nelli liegt schon auf seinem Schoß.','Winterspaziergang – alle vier, auch S.'],
+['M','Wo ist Fuffi?','Fuffi und Wanders sind weg! Die Jungs suchen das ganze Haus ab. Gefunden im Schrank im Schlafzimmer – direkt neben verdächtig eingepackten Paketen. Schnell wieder zu!','Kuscheltier-Verstecken: eins versteckt, alle suchen.'],
+['M','Der Wunschzettel','M wünscht sich ein Raumschiff aus Lego mit 7000 Teilen. T wünscht sich „alles mit Spider-Man“. S rechnet. Dann rechnet er nochmal.','Wunschzettel malen und an den Kühlschrank hängen.'],
+['R','Dorfnachrichten','Nachbarin N klingelt am Gartentor. Neues vom Bäcker, von der Kerwe und vom Weihnachtsmarkt. R kommt nach einer Stunde zurück, der Tee ist kalt.','Den Nachbarn eine kleine Tüte Plätzchen bringen.'],
+['S','Eingepackt','S packt Geschenke ein. Viel Klebeband. Sehr viel Klebeband. Plötzlich bewegt sich ein Paket: Nelli war mit drin.','Geschenke einpacken – mit Weihnachtsmusik.'],
+['ALL','Bad-Frieden','„Das ist MEIN Handtuch!“ – „Ich war zuerst am Waschbecken!“ Dann ein Wunder: Die Jungs putzen nebeneinander Zähne und grinsen sich im Spiegel an. Streit-Balken: null.','Jeder macht jedem in der Familie ein Kompliment.'],
+['T','Kürzester Tag','Um halb fünf ist es dunkel. Perfekt: Heute ist Filmabend mit einem Heldenfilm. T hat schon die Kissenburg auf dem Sofa gebaut.','Filmabend mit Popcorn und Decken.'],
+['Mogli','Katze im Baum','Der Baum steht. Die Kugeln hängen. Ganz oben, wo der Stern hin soll, schläft Mogli. Niemand traut sich, ihn zu wecken.','Gemeinsam den Weihnachtsbaum schmücken.'],
+['R','Nur noch eine Mail','R hat den Großeinkauf ausgepackt, die Küche ist voll. S: „Ich komm gleich, nur noch eine Mail.“ T und M schneiden schon Gurken. Ein Weihnachtswunder.','Alle helfen in der Küche – jeder bekommt eine Aufgabe.'],
+['ALL','Das ist FEIN!','Heiligabend. Alle Handys liegen in der Schublade – auch die von S und R! Die Katzen tragen (eine) Mütze. Beim Essen sagt M: „Das ist FEIN!“ R strahlt heller als der Baum.','Ein Familienfoto machen. Frohe Weihnachten!']
+];
+
+const ORDER=[13,4,20,9,1,17,23,7,11,3,15,22,6,19,2,10,24,8,14,5,18,12,21,16];
+const COLS=[['#ef4444','#ff8a8a','#a82727'],['#22a06b','#52d6a0','#156b47'],['#3b82f6','#86b6ff','#2559b0'],['#f5b301','#ffd966','#a87b00'],['#ec4899','#ff98cc','#a32a66'],['#f97316','#ffab6e','#b04d0a'],['#14b8a6','#62e2d4','#0d7f73'],['#8b5cf6','#bba1ff','#5b35b5']];
+const K='fc-advent-2026';
+let st={open:[],done:[],sus:0};
+try{const s=JSON.parse(localStorage.getItem(K));if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function star(cx,cy,R,r,n){n=n||5;let d='';for(let i=0;i<n*2;i++){const a=Math.PI/n*i-Math.PI/2,q=i%2?r:R;d+=(i?'L':'M')+(cx+Math.cos(a)*q).toFixed(1)+' '+(cy+Math.sin(a)*q).toFixed(1)}return d+'Z'}
+
+function inner(w){
+  const p=P[w];
+  if(p.cat) return `<path d="M24 40 L30 12 L46 30 Z M76 40 L70 12 L54 30 Z" fill="#c4c8d2"/><path d="M29 34 L32 20 L40 30Z M71 34 L68 20 L60 30Z" fill="#f2a7bd"/><ellipse cx="50" cy="52" rx="30" ry="26" fill="#cdd1da"/><ellipse cx="39" cy="50" rx="4.5" ry="6" fill="#2a2a30"/><ellipse cx="61" cy="50" rx="4.5" ry="6" fill="#2a2a30"/><circle cx="40" cy="48" r="1.6" fill="#fff"/><circle cx="62" cy="48" r="1.6" fill="#fff"/><path d="M47 59 L53 59 L50 62Z" fill="#e88aa3"/><path d="M50 62 Q46 67 42 64 M50 62 Q54 67 58 64" stroke="#555" stroke-width="1.6" fill="none"/><path d="M22 58 L8 55 M22 62 L9 64 M78 58 L92 55 M78 62 L91 64" stroke="#888" stroke-width="1.3"/><path d="M26 74 Q50 86 74 74" stroke="${p.cat}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="82" r="4" fill="#ffd66b"/>`;
+  const r=p.big?27:23,cy=p.big?44:46;
+  return `<path d="M18 100 Q18 74 50 72 Q82 74 82 100Z" fill="${p.shirt}"/>`+
+   (p.long?`<path d="M${50-r-3} ${cy} Q${50-r-6} 86 ${50-r+4} 84 L${50+r-4} 84 Q${50+r+6} 86 ${50+r+3} ${cy}Z" fill="${p.hair}"/>`:'')+
+   `<circle cx="50" cy="${cy}" r="${r}" fill="#f2c9a0"/>`+
+   `<path d="M${50-r} ${cy-2} Q${50-r} ${cy-r-6} 50 ${cy-r-4} Q${50+r} ${cy-r-6} ${50+r} ${cy-2} Q${50+r/2} ${cy-r/2} 50 ${cy-r/2} Q${50-r/2} ${cy-r/2} ${50-r} ${cy-2}Z" fill="${p.hair}"/>`+
+   `<circle cx="${50-r*.38}" cy="${cy+2}" r="${r*.27}" fill="#ffffff22" stroke="#222" stroke-width="2.4"/><circle cx="${50+r*.38}" cy="${cy+2}" r="${r*.27}" fill="#ffffff22" stroke="#222" stroke-width="2.4"/><path d="M${50-r*.11} ${cy+2} H${50+r*.11}" stroke="#222" stroke-width="2.4"/>`+
+   `<circle cx="${50-r*.38}" cy="${cy+2}" r="2.2" fill="#222"/><circle cx="${50+r*.38}" cy="${cy+2}" r="2.2" fill="#222"/>`+
+   `<path d="M${50-r*.3} ${cy+r*.5} Q50 ${cy+r*.78} ${50+r*.3} ${cy+r*.5}" stroke="#8a3b2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`+
+   `<circle cx="${50-r*.62}" cy="${cy+r*.42}" r="3.5" fill="#f59b9b88"/><circle cx="${50+r*.62}" cy="${cy+r*.42}" r="3.5" fill="#f59b9b88"/>`;
+}
+function face(w){
+  const bg='<circle cx="50" cy="50" r="50" fill="#24306a"/>';
+  if(w==='ALL') return `<svg viewBox="0 0 100 100">${bg}<g transform="translate(4 14) scale(.46)">${inner('S')}</g><g transform="translate(50 14) scale(.46)">${inner('R')}</g><g transform="translate(4 52) scale(.46)">${inner('T')}</g><g transform="translate(50 52) scale(.46)">${inner('M')}</g></svg>`;
+  return `<svg viewBox="0 0 100 100">${bg}${inner(w)}</svg>`;
+}
+
+/* Bilder für die Türchen */
+const sh='<ellipse cx="50" cy="92" rx="32" ry="5" fill="#0004"/>';
+const tx=(x,y,s,c,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${s}" fill="${c}">${t}</text>`;
+const IC=[
+ ()=>sh+'<path d="M38 26q-6-8 0-14M50 24q-6-8 0-14M62 26q-6-8 0-14" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M72 48a11 11 0 0 1 0 22" stroke="#c0392b" stroke-width="8" fill="none"/><path d="M24 38h50v34a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16z" fill="#e2463c"/><path d="M28 42h7v40a16 16 0 0 1-7-10z" fill="#fff" opacity=".25"/><ellipse cx="49" cy="38" rx="25" ry="7" fill="#6b3a1f"/><circle cx="41" cy="36" r="6" fill="#fff"/><circle cx="55" cy="35" r="6" fill="#ffd1e6"/><path d="M33 62l6-6 6 6 6-6 6 6 6-6" stroke="#fff" stroke-width="3.5" fill="none"/>',
+ ()=>sh+'<rect x="12" y="40" width="76" height="40" rx="5" fill="#e2463c"/><rect x="12" y="40" width="76" height="10" rx="5" fill="#ff7a6e"/>'+[20,38,56,74].map(x=>`<rect x="${x-2}" y="29" width="13" height="14" rx="3" fill="#ff7a6e"/><rect x="${x-2}" y="29" width="13" height="4" rx="2" fill="#ffb3aa"/>`).join('')+`<path d="${star(78,18,18,9,8)}" fill="#ffd66b" stroke="#fff" stroke-width="2"/>`+tx(78,22,10,'#c0392b','AUA'),
+ ()=>sh+`<path d="${star(50,50,42,20)}" fill="#c47a2c"/><path d="${star(50,48,40,19)}" fill="#e0a04f"/><path d="${star(50,48,32,15)}" fill="#fff"/><path d="${star(50,48,26,12)}" fill="#ffb3d1"/>`+[[42,42,'#3b82f6'],[56,46,'#22a06b'],[46,56,'#f5b301'],[54,38,'#e2463c'],[60,56,'#8b5cf6']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="7" height="3" rx="1.5" fill="${c}" transform="rotate(35 ${x} ${y})"/>`).join(''),
+ ()=>'<path d="M4 26Q50 62 96 26" stroke="#2a2a2a" stroke-width="3" fill="none"/>'+[[14,32,'#ff5a4e'],[31,42,'#ffd66b'],[50,45,'#4fd18b'],[69,42,'#5ab0ff'],[86,32,'#ff7fb5']].map(([x,y,c])=>`<circle cx="${x}" cy="${y+12}" r="16" fill="${c}" opacity=".25"/><rect x="${x-3.5}" y="${y-2}" width="7" height="7" fill="#555"/><ellipse cx="${x}" cy="${y+12}" rx="7" ry="10" fill="${c}"/><ellipse cx="${x-2}" cy="${y+8}" rx="2" ry="4" fill="#fff9"/>`).join('')+'<path d="M28 78q10-14 20 0t20 0q-10 14-20 0t-20 0" stroke="#2a2a2a" stroke-width="3" fill="none"/>'+tx(50,98,10,'#fff','KNOTEN'),
+ ()=>sh+'<rect x="40" y="4" width="18" height="20" rx="3" fill="#3b82f6"/><path d="M49 4v20M40 13h18" stroke="#ffd66b" stroke-width="3"/><circle cx="62" cy="16" r="8" fill="#f97316"/><path d="M30 30h30v36h18a10 10 0 0 1 10 10v10H30z" fill="#e2463c"/><path d="M33 34h7v52h-7z" fill="#fff" opacity=".22"/><rect x="24" y="20" width="44" height="17" rx="8.5" fill="#fff"/><circle cx="32" cy="26" r="3" fill="#e8eef9"/><circle cx="48" cy="30" r="3" fill="#e8eef9"/><circle cx="60" cy="25" r="3" fill="#e8eef9"/>',
+ ()=>sh+'<path d="M38 22h24l4 12c6 4 8 10 8 16v30a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V50c0-6 2-12 8-16z" fill="#e2463c"/><rect x="40" y="10" width="20" height="14" rx="3" fill="#fff"/><rect x="47" y="4" width="6" height="8" rx="2" fill="#fff"/><rect x="29" y="52" width="42" height="20" rx="4" fill="#ffd66b"/>'+tx(50,66,7.5,'#c0392b','KETCHUP')+'<path d="M31 40c0-4 2-6 4-6v40h-4z" fill="#fff" opacity=".3"/><path d="M80 22l7-7M84 34h9M74 12l2-8" stroke="#ffd66b" stroke-width="4" stroke-linecap="round"/>',
+ ()=>'<rect x="30" y="16" width="40" height="62" rx="12" fill="#ffd66b" stroke="#c48a10" stroke-width="3"/><circle cx="50" cy="40" r="12" fill="#fff"/><circle cx="50" cy="40" r="7" fill="#e2463c"/><rect x="38" y="58" width="24" height="10" rx="2" fill="#fff"/><path d="M80 30q8 10 0 20M88 24q12 16 0 32M20 30q-8 10 0 20M12 24q-12 16 0 32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'+tx(50,96,13,'#fff','DING DONG'),
+ ()=>'<rect x="18" y="24" width="38" height="66" rx="7" fill="#2a2a3a"/><rect x="22" y="32" width="30" height="48" rx="3" fill="#ff7fb5"/><circle cx="37" cy="85" r="2.5" fill="#666"/><path d="M37 66l-9-9a5.5 5.5 0 0 1 9-7a5.5 5.5 0 0 1 9 7z" fill="#fff"/>'+tx(37,76,9,'#fff','90 min')+'<path d="M58 8h32a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H74l-8 8v-8h-8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#fff"/>'+tx(74,28,11,'#b8457e','bla bla'),
+ ()=>sh+'<path d="M50 4v10" stroke="#ffd66b" stroke-width="3"/><rect x="42" y="13" width="16" height="10" rx="2" fill="#ffd66b"/><circle cx="50" cy="56" r="34" fill="#8b5cf6"/><path d="M17 48q33 12 66 0M18 64q32 12 64 0" stroke="#ffd66b" stroke-width="5" fill="none"/>'+`<path d="${star(50,56,8,3.5)}" fill="#fff"/>`+'<ellipse cx="35" cy="40" rx="7" ry="11" fill="#fff" opacity=".4" transform="rotate(30 35 40)"/><g fill="#fff" opacity=".85"><ellipse cx="78" cy="88" rx="4" ry="3"/><circle cx="73" cy="83" r="1.6"/><circle cx="77" cy="81" r="1.6"/><circle cx="82" cy="82" r="1.6"/></g>',
+ ()=>'<circle cx="50" cy="50" r="44" fill="#fff" opacity=".15"/>'+[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a} 50 50)"><path d="M50 50V10M50 22l-9-8M50 22l9-8M50 35l-7-6M50 35l7-6" stroke="#e8f6ff" stroke-width="5" stroke-linecap="round" fill="none"/></g>`).join('')+'<circle cx="50" cy="50" r="8" fill="#fff"/>',
+ ()=>`<g transform="translate(0 8)">${inner('Nala')}</g><path d="M26 30Q48 -4 76 20L72 32H30z" fill="#e2463c"/><path d="M26 32h50" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="78" cy="18" r="7" fill="#fff"/>`+tx(84,98,18,'#fff','x40'),
+ ()=>sh+'<path d="M16 46v30c0 6 15 10 34 10s34-4 34-10V46c0 6-15 10-34 10S16 52 16 46z" fill="#e2463c"/><path d="M18 52l12 30M36 56l12 30M54 56l12 30M72 54l10 26" stroke="#ffd66b" stroke-width="3"/><ellipse cx="50" cy="46" rx="34" ry="10" fill="#f4f7ff" stroke="#c9cfe0" stroke-width="2"/><path d="M22 12l30 30M80 10L54 40" stroke="#d9a21c" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="12" r="5" fill="#fff"/><circle cx="80" cy="10" r="5" fill="#fff"/><path d="M88 22v16a5 4 0 1 1-3-4V20l9-3v4z" fill="#fff"/><path d="M10 26v12a4 3 0 1 1-3-3V24z" fill="#fff"/>',
+ ()=>sh+'<circle cx="74" cy="26" r="22" fill="#ffd66b" opacity=".25"/><rect x="66" y="40" width="16" height="48" rx="3" fill="#fff4d6"/><path d="M74 40v-6" stroke="#333" stroke-width="2"/><path d="M74 12q9 11 0 22q-9-11 0-22z" fill="#ffb43c"/><path d="M74 21q4 6 0 11q-4-5 0-11z" fill="#fff6c8"/><g transform="rotate(-14 26 72)"><rect x="12" y="56" width="26" height="36" rx="4" fill="#e2463c" stroke="#fff" stroke-width="3"/></g><g transform="rotate(3 44 72)"><rect x="30" y="54" width="26" height="36" rx="4" fill="#3b82f6" stroke="#fff" stroke-width="3"/></g>'+tx(43,77,14,'#fff','+4'),
+ ()=>sh+'<path d="M40 22q-5-6 0-12M56 20q-5-6 0-12" stroke="#fff" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 58h80a40 30 0 0 1-80 0z" fill="#3b82f6"/><path d="M14 66h72" stroke="#86b6ff" stroke-width="4" stroke-dasharray="6 6"/><circle cx="31" cy="50" r="14" fill="#fff6e6"/><circle cx="69" cy="50" r="14" fill="#fff6e6"/><circle cx="50" cy="40" r="15" fill="#fffaf0"/><path d="M12 58h76" stroke="#ffe08a" stroke-width="9" stroke-linecap="round"/><ellipse cx="46" cy="34" rx="5" ry="3" fill="#fff"/>'+tx(84,24,15,'#fff','4x'),
+ ()=>'<g transform="rotate(-35 50 46)"><ellipse cx="50" cy="32" rx="22" ry="28" fill="#ffffff22" stroke="#3b82f6" stroke-width="6"/><path d="M50 6v52M30 32h40M34 18h32M34 46h32M40 7v50M60 7v50" stroke="#fff" stroke-width="1.5" opacity=".85"/><rect x="46" y="60" width="8" height="32" rx="3" fill="#2a2a3a"/></g><circle cx="76" cy="76" r="12" fill="#d4ff3f"/><path d="M65 72q11 7 22 0" stroke="#fff" stroke-width="2" fill="none"/>'+tx(80,26,18,'#fff','zZz'),
+ ()=>'<ellipse cx="20" cy="50" rx="12" ry="25" fill="#8a5a33" transform="rotate(18 20 50)"/><ellipse cx="80" cy="50" rx="12" ry="25" fill="#8a5a33" transform="rotate(-18 80 50)"/><ellipse cx="50" cy="52" rx="30" ry="29" fill="#d9a066"/><ellipse cx="50" cy="67" rx="17" ry="13" fill="#f3d2a6"/><ellipse cx="50" cy="60" rx="6.5" ry="5" fill="#2a2a2a"/><circle cx="39" cy="45" r="4.5" fill="#2a2a2a"/><circle cx="61" cy="45" r="4.5" fill="#2a2a2a"/><circle cx="40" cy="44" r="1.5" fill="#fff"/><circle cx="62" cy="44" r="1.5" fill="#fff"/><path d="M43 71q7 5 14 0" stroke="#2a2a2a" stroke-width="2.5" fill="none"/><path d="M50 73v7" stroke="#ff7fb5" stroke-width="6" stroke-linecap="round"/>'+tx(88,24,26,'#fff','?'),
+ ()=>'<g transform="rotate(-6 46 50)"><rect x="18" y="8" width="56" height="82" rx="4" fill="#fff"/><path d="M26 20h32M26 30h40M26 40h24" stroke="#8b9bd6" stroke-width="3"/><path d="M46 50q9 11 5 28h-10q-4-17 5-28z" fill="#f4f7ff" stroke="#3b82f6" stroke-width="2.5"/><circle cx="46" cy="63" r="3.5" fill="#3b82f6"/><path d="M41 78l-6 7M51 78l6 7" stroke="#e2463c" stroke-width="3.5"/></g><rect x="70" y="44" width="9" height="42" rx="2" fill="#ffd66b" transform="rotate(25 74 65)"/>'+tx(80,22,13,'#fff','7000!'),
+ ()=>sh+'<circle cx="40" cy="30" r="9" fill="#d9903d"/><circle cx="58" cy="28" r="9" fill="#e0a04f"/><path d="M24 34h52l-4 56H28z" fill="#c98a4b"/><path d="M24 34h52l-2 10H26z" fill="#a86d34"/>'+`<path d="${star(50,66,14,6.5)}" fill="#ffd66b"/>`+'<path d="M50 40l-12-8v14zM50 40l12-8v14z" fill="#e2463c"/><circle cx="50" cy="40" r="4.5" fill="#c0392b"/>',
+ ()=>'<path d="M38 32l6-16 8 14zM62 32l-6-16-8 14z" fill="#c4c8d2"/><ellipse cx="50" cy="34" rx="16" ry="8" fill="#cdd1da"/><circle cx="44" cy="32" r="2.5" fill="#222"/><circle cx="56" cy="32" r="2.5" fill="#222"/>'+sh+'<rect x="18" y="36" width="64" height="52" rx="5" fill="#22a06b"/><rect x="44" y="36" width="12" height="52" fill="#ffd66b"/><rect x="10" y="22" width="72" height="12" rx="4" fill="#2fbf80" transform="rotate(-16 10 34)"/><path d="M22 52l20 10M60 74l18-12M24 78l14-6" stroke="#eef" stroke-width="6" opacity=".85"/>',
+ ()=>'<g transform="rotate(-28 50 50)"><rect x="46" y="22" width="8" height="66" rx="4" fill="#3b82f6"/><rect x="44" y="10" width="12" height="17" rx="3" fill="#fff"/></g><g transform="rotate(28 50 50)"><rect x="46" y="22" width="8" height="66" rx="4" fill="#e2463c"/><rect x="44" y="10" width="12" height="17" rx="3" fill="#fff"/></g><path d="M50 96l-13-13a8 8 0 0 1 13-10a8 8 0 0 1 13 10z" fill="#ff7fb5"/><circle cx="20" cy="22" r="6" fill="#fff" opacity=".6"/><circle cx="82" cy="30" r="4" fill="#fff" opacity=".6"/><circle cx="76" cy="16" r="3" fill="#fff" opacity=".6"/>',
+ ()=>sh+[[30,32],[42,22],[56,24],[68,32],[36,40],[50,34],[64,42],[48,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#fff8e1"/><circle cx="${x-3}" cy="${y-3}" r="4" fill="#ffe7a0"/>`).join('')+'<path d="M22 40h56l-8 50H30z" fill="#fff"/><path d="M29 40h9l-1 50h-6zM46 40h8v50h-8zM62 40h9l-6 50h-4z" fill="#e2463c"/>'+tx(50,72,11,'#2a1d3a','FILM'),
+ ()=>'<path d="M50 22l30 40H20z" fill="#22a06b"/><path d="M50 38l38 50H12z" fill="#1d8a5a"/><rect x="44" y="88" width="12" height="9" fill="#7a4a2a"/>'+[[38,54,'#e2463c'],[62,58,'#ffd66b'],[32,76,'#3b82f6'],[54,72,'#ff7fb5'],[72,80,'#e2463c'],[46,64,'#fff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`).join('')+`<g transform="translate(31 -6) scale(.38)">${inner('Mogli')}</g>`+tx(82,16,13,'#fff','zZz'),
+ ()=>sh+'<rect x="10" y="52" width="80" height="34" rx="8" fill="#c98a4b"/><circle cx="82" cy="69" r="4" fill="#a86d34"/><rect x="12" y="30" width="46" height="17" rx="8.5" fill="#2e8b3e"/><path d="M18 36h4M30 40h4M42 35h4" stroke="#7fcf6e" stroke-width="2"/>'+[[28,66],[46,72],[62,64],[38,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#2e8b3e"/><circle cx="${x}" cy="${y}" r="6.5" fill="#c8f0a0"/><circle cx="${x-2}" cy="${y-1}" r="1" fill="#7aa85a"/><circle cx="${x+2}" cy="${y+1}" r="1" fill="#7aa85a"/>`).join('')+'<path d="M60 22l28-8 2 8-28 8z" fill="#dfe6f0"/><rect x="84" y="10" width="14" height="8" rx="3" fill="#2a2a3a" transform="rotate(-16 91 14)"/>',
+ ()=>'<rect x="6" y="18" width="88" height="66" rx="7" fill="#ffd66b" stroke="#c48a10" stroke-width="3"/><rect x="13" y="25" width="74" height="52" rx="3" fill="#24306a"/>'+[['S',13],['R',31.5],['T',50],['M',68.5]].map(([w,x])=>`<g transform="translate(${x} 38) scale(.185)">${inner(w)}</g>`).join('')+`<path d="${star(84,16,13,5.5)}" fill="#fff"/>`+'<path d="M24 32l-4-4a2.5 2.5 0 0 1 4-3a2.5 2.5 0 0 1 4 3z" fill="#ff7fb5"/>'+tx(50,98,12,'#fff','FEIN!')
+];
+const ic=n=>`<svg viewBox="0 0 100 100" aria-hidden="true">${IC[n-1]()}</svg>`;
+
+/* Wimpelkette */
+(function(){let s='<path d="M0 6Q300 30 600 8T1200 6" stroke="#ffffff55" stroke-width="2" fill="none"/>';const fc=['#ef4444','#ffd66b','#22a06b','#3b82f6','#ec4899','#f97316','#14b8a6','#8b5cf6'];
+ for(let i=0;i<40;i++){const x=i*30+4,y=6+Math.sin(i/39*Math.PI*2)*-1+ (i<20?i*.9:(39-i)*.9)*.5;s+=`<path d="M${x} ${y}h24l-12 ${22+(i%3)*4}z" fill="${fc[i%8]}"/>`}
+ $('bunt').innerHTML=s})();
+
+/* 3D-Titel */
+$('ttl').innerHTML='Family Chaos'.split('').map((c,i)=>c===' '?'<span class="sp"></span>':`<span class="l" aria-hidden="true" style="animation-delay:${i*.12}s">${c}</span>`).join('');
+
+/* Szene in Ebenen */
+function win(x,y,w,h,who){return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffd66b"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#wg)"/><g transform="translate(${x+w/2-23} ${y+h-46}) scale(.48)">${inner(who)}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="#fff6e6" stroke-width="5"/><path d="M${x+4} ${y+h+2}q8 6 16 0t16 0t16 0t16 0t16 0t16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>`}
+function cat(x,y,w,s,hat){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="50" cy="104" rx="38" ry="8" fill="#0003"/><ellipse cx="50" cy="94" rx="34" ry="22" fill="#c4c8d2"/><path d="M80 96 Q106 80 96 54" stroke="#c4c8d2" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="translate(0 -6)">${inner(w)}</g>${hat?'<path d="M26 22Q48 -16 78 10L72 22H30z" fill="#e2463c"/><path d="M26 22h50" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="80" cy="8" r="7" fill="#fff"/>':''}</g>`}
+function flakes(n,seed,rmin,op){let f='';for(let i=0;i<n;i++){const x=(i*137+seed)%800,r=rmin+(i%3),d=7+(i%6)*1.3,dl=-((i*.53)%d);f+=`<circle class="flake" cx="${x}" cy="0" r="${r}" fill="#fff" opacity="${op}" style="animation-duration:${d}s;animation-delay:${dl}s"/>`}return f}
+const SV=c=>`<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">${c}</svg>`;
+const L_BACK=SV(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f2c"/><stop offset=".6" stop-color="#2b2a78"/><stop offset="1" stop-color="#4a3a8f"/></linearGradient><linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#4fd18b" stop-opacity="0"/><stop offset=".3" stop-color="#4fd18b"/><stop offset=".6" stop-color="#5ab0ff"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></linearGradient><radialGradient id="mg"><stop offset="0" stop-color="#fff4d0" stop-opacity=".6"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></radialGradient></defs>
 <rect width="800" height="400" fill="url(#sky)"/>
 <path class="aur" d="M-40 90Q120 30 260 80T560 60T860 90V130Q700 110 560 120T260 130T-40 140Z" fill="url(#au)" opacity=".35"/>
 <path class="aur" d="M-40 60Q160 10 320 60T640 40T860 60V84Q680 70 520 90T200 92T-40 100Z" fill="url(#au)" opacity=".2" style="animation-delay:-4s"/>
 <circle cx="660" cy="70" r="70" fill="url(#mg)"/><circle cx="660" cy="70" r="32" fill="#fff4d0"/><circle cx="674" cy="62" r="28" fill="#2a2a6a" opacity=".92"/>
-${[[90, 40], [160, 90], [560, 30], [610, 130], [40, 150], [760, 160], [300, 24], [420, 70], [720, 30], [200, 40], [500, 110], [350, 120]].map(([x, y], i) => `<path class="tw" d="${star2(x, y, i % 3 ? 3 : 5, 1.2, 4)}" fill="#fff" style="animation-delay:${i * 0.3}s"/>`).join("")}
+${[[90,40],[160,90],[560,30],[610,130],[40,150],[760,160],[300,24],[420,70],[720,30],[200,40],[500,110],[350,120]].map(([x,y],i)=>`<path class="tw" d="${star(x,y,i%3?3:5,1.2,4)}" fill="#fff" style="animation-delay:${i*.3}s"/>`).join('')}
 <path d="M0 300Q140 220 300 270T620 250T800 260V400H0Z" fill="#2b3577"/>
-${[[90, 262], [130, 252], [640, 248], [690, 256], [740, 250]].map(([x, y]) => `<g><rect x="${x}" y="${y}" width="22" height="18" fill="#3c4690"/><path d="M${x - 3} ${y}l14-12 14 12z" fill="#fff"/><rect x="${x + 8}" y="${y + 6}" width="6" height="6" fill="#ffd66b"/></g>`).join("")}
-${flakes2(30, 40, 1, 0.5)}`);
-  const bulbs = (() => {
-    let b = "";
-    const bc = ["#ff5a4e", "#ffd66b", "#4fd18b", "#5ab0ff", "#ff7fb5"];
-    for (let i = 0; i < 17; i++) {
-      const t = i / 16, x = 222 + t * 356, y = 150 + Math.sin(t * Math.PI) * 12;
-      b += `<circle class="bulb" cx="${x}" cy="${y + 5}" r="5.5" fill="${bc[i % 5]}" style="animation-delay:${i * 0.19}s"/>`;
-    }
-    return b;
-  })();
-  const L_HOUSE = SV(`<defs><radialGradient id="wg"><stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/><stop offset="1" stop-color="#ffb43c" stop-opacity=".35"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#ffd66b" stop-opacity=".4"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient><linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#d0703f"/><stop offset=".75" stop-color="#b85a30"/><stop offset=".76" stop-color="#8f4122"/><stop offset="1" stop-color="#7a3519"/></linearGradient></defs>
+${[[90,262],[130,252],[640,248],[690,256],[740,250]].map(([x,y])=>`<g><rect x="${x}" y="${y}" width="22" height="18" fill="#3c4690"/><path d="M${x-3} ${y}l14-12 14 12z" fill="#fff"/><rect x="${x+8}" y="${y+6}" width="6" height="6" fill="#ffd66b"/></g>`).join('')}
+${flakes(30,40,1,.5)}`);
+const bulbs=(()=>{let b='';const bc=['#ff5a4e','#ffd66b','#4fd18b','#5ab0ff','#ff7fb5'];for(let i=0;i<17;i++){const t=i/16,x=222+t*356,y=150+Math.sin(t*Math.PI)*12;b+=`<circle class="bulb" cx="${x}" cy="${y+5}" r="5.5" fill="${bc[i%5]}" style="animation-delay:${i*.19}s"/>`}return b})();
+const L_HOUSE=SV(`<defs><radialGradient id="wg"><stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/><stop offset="1" stop-color="#ffb43c" stop-opacity=".35"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#ffd66b" stop-opacity=".4"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient><linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#d0703f"/><stop offset=".75" stop-color="#b85a30"/><stop offset=".76" stop-color="#8f4122"/><stop offset="1" stop-color="#7a3519"/></linearGradient></defs>
 <ellipse cx="400" cy="230" rx="260" ry="170" fill="url(#halo)"/>
 <rect x="500" y="64" width="36" height="66" fill="#9c3b2a"/><rect x="496" y="58" width="44" height="12" rx="5" fill="#fff"/>
 <g fill="#d8def5"><circle class="smoke" cx="518" cy="46" r="10"/><circle class="smoke" cx="518" cy="46" r="8" style="animation-delay:1.3s"/><circle class="smoke" cx="518" cy="46" r="9" style="animation-delay:2.6s"/></g>
 <path d="M578 158L640 132V300L578 318Z" fill="#7a3519"/>
 <path d="M200 156L400 52L600 156Z" fill="#8b3241"/><path d="M400 52L600 156L660 130L462 30Z" fill="#6b2433"/>
 <path d="M200 156L400 52L600 156L578 156L400 66L222 156Z" fill="#fff"/><path d="M190 160Q400 140 610 160L612 150Q400 130 188 150Z" fill="#fff"/>
-${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<circle cx="${232 + i * 38}" cy="${158 + i % 2 * 3}" r="6" fill="#fff"/>`).join("")}
+${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${232+i*38}" cy="${158+(i%2)*3}" r="6" fill="#fff"/>`).join('')}
 <g transform="translate(262 100)"><path d="M0 22 Q14 0 28 22Z" fill="#c9cfdf"/><path d="M14 22 v10" stroke="#9aa3bd" stroke-width="3"/></g>
 <g transform="translate(408 36)"><ellipse cx="0" cy="16" rx="13" ry="10" fill="#8f97ad"/><circle cx="10" cy="7" r="7" fill="#8f97ad"/><path d="M17 7 l7 2-7 2z" fill="#e0a43a"/><circle cx="12" cy="5" r="1.5" fill="#111"/><path d="M4 2 L12 -14 L17 2Z" fill="#e2463c"/><circle cx="12" cy="-14" r="3" fill="#fff"/><path d="M3 2 H18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
 <path d="M222 154 Q400 176 578 154" stroke="#2a2a2a" stroke-width="2" fill="none"/>${bulbs}
 <rect x="222" y="160" width="356" height="160" fill="url(#wall)"/>
-${[[234, 176], [560, 250], [300, 300], [470, 300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#ec4899"/><circle cx="${x + 10}" cy="${y + 6}" r="4" fill="#22a06b"/>`).join("")}
-${win2(240, 178, 94, 74, "T")}${win2(353, 178, 94, 74, "M")}${win2(466, 178, 94, 74, "S")}
+${[[234,176],[560,250],[300,300],[470,300]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ec4899"/><circle cx="${x+10}" cy="${y+6}" r="4" fill="#22a06b"/>`).join('')}
+${win(240,178,94,74,'T')}${win(353,178,94,74,'M')}${win(466,178,94,74,'S')}
 <rect x="364" y="262" width="72" height="58" rx="8" fill="#22a06b"/><rect x="364" y="262" width="72" height="58" rx="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="400" cy="282" r="14" fill="none" stroke="#1d6b47" stroke-width="7"/><circle cx="400" cy="270" r="4" fill="#e2463c"/><circle cx="426" cy="296" r="3.5" fill="#ffd66b"/>
-<g><rect x="240" y="266" width="94" height="50" rx="8" fill="#ffd66b"/><rect x="240" y="266" width="94" height="50" rx="8" fill="url(#wg)"/><g transform="translate(264 270) scale(.48)">${inner2("R")}</g><rect x="240" y="266" width="94" height="50" rx="8" fill="none" stroke="#fff6e6" stroke-width="5"/></g>
-<g><rect x="456" y="266" width="104" height="50" rx="8" fill="#ffd66b"/><rect x="456" y="266" width="104" height="50" rx="8" fill="url(#wg)"/><path d="M508 274l18 38h-36z" fill="#22a06b"/><path d="${star2(508, 272, 7, 3)}" fill="#ffd66b" stroke="#c48a10"/><circle cx="501" cy="292" r="3" fill="#e2463c"/><circle cx="515" cy="300" r="3" fill="#5ab0ff"/><circle cx="505" cy="305" r="3" fill="#ff7fb5"/><rect x="456" y="266" width="104" height="50" rx="8" fill="none" stroke="#fff6e6" stroke-width="5"/></g>`);
-  const tree = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -70L26 -30H-26Z M0 -48L34 0H-34Z" fill="#1f8a55"/><path d="M0 -70L26 -30H8Z M0 -48L34 0H14Z" fill="#17704a"/><path d="M-22 -34Q0 -26 22 -36M-30 -4Q0 6 30 -6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-5" y="0" width="10" height="10" fill="#6b3a1f"/>${[[-10, -40, "#ffd66b"], [12, -20, "#e2463c"], [-16, -12, "#5ab0ff"], [8, -52, "#ff7fb5"]].map(([a, b, c]) => `<circle cx="${a}" cy="${b}" r="4" fill="${c}"/>`).join("")}<path d="${star2(0, -74, 8, 3.5)}" fill="#ffd66b"/></g>`;
-  const gift = (x, y, w, h, c, r) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x + w / 2 - 4}" y="${y}" width="8" height="${h}" fill="${r}"/><path d="M${x + w / 2} ${y}c-10-12-18-2-10 2zM${x + w / 2} ${y}c10-12 18-2 10 2z" fill="${r}"/></g>`;
-  const L_FRONT = SV(`<path d="M0 318Q200 300 400 316T800 312V400H0Z" fill="#eef2ff"/><path d="M0 340Q220 326 420 340T800 336V400H0Z" fill="#d6ddf5"/>
-${tree(70, 320, 1.1)}${tree(735, 318, 1.2)}${tree(120, 330, 0.7)}
+<g><rect x="240" y="266" width="94" height="50" rx="8" fill="#ffd66b"/><rect x="240" y="266" width="94" height="50" rx="8" fill="url(#wg)"/><g transform="translate(264 270) scale(.48)">${inner('R')}</g><rect x="240" y="266" width="94" height="50" rx="8" fill="none" stroke="#fff6e6" stroke-width="5"/></g>
+<g><rect x="456" y="266" width="104" height="50" rx="8" fill="#ffd66b"/><rect x="456" y="266" width="104" height="50" rx="8" fill="url(#wg)"/><path d="M508 274l18 38h-36z" fill="#22a06b"/><path d="${star(508,272,7,3)}" fill="#ffd66b" stroke="#c48a10"/><circle cx="501" cy="292" r="3" fill="#e2463c"/><circle cx="515" cy="300" r="3" fill="#5ab0ff"/><circle cx="505" cy="305" r="3" fill="#ff7fb5"/><rect x="456" y="266" width="104" height="50" rx="8" fill="none" stroke="#fff6e6" stroke-width="5"/></g>`);
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -70L26 -30H-26Z M0 -48L34 0H-34Z" fill="#1f8a55"/><path d="M0 -70L26 -30H8Z M0 -48L34 0H14Z" fill="#17704a"/><path d="M-22 -34Q0 -26 22 -36M-30 -4Q0 6 30 -6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-5" y="0" width="10" height="10" fill="#6b3a1f"/>${[[-10,-40,'#ffd66b'],[12,-20,'#e2463c'],[-16,-12,'#5ab0ff'],[8,-52,'#ff7fb5']].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="4" fill="${c}"/>`).join('')}<path d="${star(0,-74,8,3.5)}" fill="#ffd66b"/></g>`;
+const gift=(x,y,w,h,c,r)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+w/2-4}" y="${y}" width="8" height="${h}" fill="${r}"/><path d="M${x+w/2} ${y}c-10-12-18-2-10 2zM${x+w/2} ${y}c10-12 18-2 10 2z" fill="${r}"/></g>`;
+const L_FRONT=SV(`<path d="M0 318Q200 300 400 316T800 312V400H0Z" fill="#eef2ff"/><path d="M0 340Q220 326 420 340T800 336V400H0Z" fill="#d6ddf5"/>
+${tree(70,320,1.1)}${tree(735,318,1.2)}${tree(120,330,.7)}
 <g transform="translate(640 296)"><circle cx="0" cy="22" r="20" fill="#fff"/><circle cx="0" cy="-6" r="14" fill="#fff"/><circle cx="-5" cy="-9" r="2" fill="#222"/><circle cx="5" cy="-9" r="2" fill="#222"/><path d="M0 -5l10 3-10 2z" fill="#f97316"/><path d="M-13 2h26" stroke="#e2463c" stroke-width="6" stroke-linecap="round"/><path d="M13 2l6 12" stroke="#e2463c" stroke-width="6" stroke-linecap="round"/><path d="M-12 -18h24l-4-14h-16z" fill="#2a2a3a"/><circle cx="0" cy="18" r="2.5" fill="#222"/><circle cx="0" cy="28" r="2.5" fill="#222"/></g>
-${gift(196, 316, 30, 24, "#3b82f6", "#ffd66b")}${gift(226, 322, 24, 18, "#ec4899", "#fff")}${gift(560, 318, 28, 22, "#f5b301", "#e2463c")}
-${cat2(146, 298, "Nia", 0.6, 1)}${cat2(232, 306, "Nelli", 0.54, 0)}${cat2(500, 304, "Nala", 0.56, 0)}${cat2(580, 298, "Mogli", 0.6, 1)}
+${gift(196,316,30,24,'#3b82f6','#ffd66b')}${gift(226,322,24,18,'#ec4899','#fff')}${gift(560,318,28,22,'#f5b301','#e2463c')}
+${cat(146,298,'Nia',.6,1)}${cat(232,306,'Nelli',.54,0)}${cat(500,304,'Nala',.56,0)}${cat(580,298,'Mogli',.6,1)}
 <g transform="translate(196 276)"><rect x="-6" y="-4" width="64" height="25" rx="11" fill="#fff"/><path d="M6 21 l-4 10 12-10z" fill="#fff"/><text x="26" y="13.5" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#e2463c">MIAU!</text></g>`);
-  const L_SNOW = SV(flakes2(34, 13, 2, 0.85));
-  $("scene").innerHTML = [["back", L_BACK, 6], ["house", L_HOUSE, 16], ["front", L_FRONT, 28], ["snow", L_SNOW, 38]].map(([n, s, k]) => `<div class="layer" data-k="${k}">${s}</div>`).join("");
-  const scn = $("scene"), layers = Array.prototype.slice.call(scn.querySelectorAll(".layer"));
-  const red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let tx0 = 0, ty0 = 0, last = 0;
-  if (!red) {
-    const mv = (cx, cy) => {
-      const r = scn.getBoundingClientRect();
-      tx0 = Math.max(-1, Math.min(1, (cx - r.left) / r.width * 2 - 1));
-      ty0 = Math.max(-1, Math.min(1, (cy - r.top) / r.height * 2 - 1));
-      last = Date.now();
-      tilt2(tx0, ty0);
-    };
-    window.addEventListener("pointermove", (e) => mv(e.clientX, e.clientY));
-    scn.addEventListener("touchmove", (e) => {
-      const t = e.touches[0];
-      mv(t.clientX, t.clientY);
-    }, { passive: true });
-    setInterval(() => {
-      if (Date.now() - last > 2500) {
-        const t = Date.now() / 1e3;
-        tilt2(Math.sin(t * 0.6) * 0.6, Math.sin(t * 0.4) * 0.4);
-      }
-    }, 120);
-  }
-  const now = /* @__PURE__ */ new Date(), mo = now.getMonth();
-  const today = mo === 11 ? now.getDate() : mo < 6 && now.getFullYear() > 2026 ? 25 : 0;
-  const free = (n) => n <= today;
-  const pad = (n) => String(n).padStart(2, "0");
-  countdown2();
-  setInterval(countdown2, 1e3);
-  $("cd").addEventListener("click", (e) => {
-    if (e.target.id !== "cta") return;
-    const b = grid.querySelector(`[data-n="${today}"]`);
-    if (b) {
-      b.scrollIntoView({ block: "center" });
-      setTimeout(() => b.click(), 450);
-    }
-  });
-  const grid = $("grid");
-  const lockSvg = '<svg class="lock" viewBox="0 0 16 16"><rect x="2" y="7" width="12" height="8" rx="2" fill="#fff"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#fff" stroke-width="2" fill="none"/></svg>';
-  const bowSvg = '<svg class="bow" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C18 2 4 6 6 16s16 8 24 4z" fill="currentColor"/><path d="M30 20C42 2 56 6 54 16S38 24 30 20z" fill="currentColor"/><path d="M28 22l-10 16 6-2 4 4 2-18zM32 22l10 16-6-2-4 4-2-18z" fill="currentColor"/><path d="M12 12q6-4 12 4M48 12q-6-4-12 4" stroke="#0003" stroke-width="2" fill="none"/><circle cx="30" cy="20" r="6" fill="currentColor"/><circle cx="30" cy="20" r="6" fill="#0002"/></svg>';
-  const colOf = (n) => COLS[ORDER.indexOf(n) % COLS.length];
-  const msg = (t) => $("msg").textContent = t;
-  if (today === 0) msg("Mogli stellt schon mal den Wecker auf 6 Uhr.");
-  else if (today <= 24) msg(`Heute ist Türchen ${today} dran – es wackelt schon.`);
-  else msg("Frohe Weihnachten! Alle Türchen sind offen.");
-  let ac;
-  const jingle = () => [659, 659, 659, 0, 659, 659, 659, 0, 659, 784, 523, 587, 659].forEach((f, i) => f && tone2(f, i * 0.12, 0.18));
-  const dlg = $("dlg"), card = $("card");
-  let lastN = null;
-  const PETZE = [["Nia", "Nia: „MIAU! Hab alles gesehen! Und ich hab HUNGER!“"], ["Nelli", "Nelli faucht. Das heißt: Ich sag’s R."], ["Nala", "Nala miaut laut … in die falsche Richtung. Glück gehabt."], ["Mogli", "Mogli wacht auf und miaut. Es ist nicht mal 6 Uhr!"]];
-  grid.addEventListener("click", (e) => {
-    const b = e.target.closest(".door");
-    if (!b) return;
-    const n = +b.dataset.n;
-    if (st.open.includes(n)) {
-      show2(n);
-      return;
-    }
-    if (!free(n)) {
-      locked2(n);
-      return;
-    }
-    st.open.push(n);
-    save();
-    b.classList.remove("today");
-    b.classList.add("open");
-    jingle();
-    confetti2(b);
-    setTimeout(() => {
-      render2();
-      show2(n);
-    }, 900);
-  });
-  dlg.addEventListener("click", (e) => {
-    if (e.target === dlg) close2();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && dlg.classList.contains("on")) close2();
-  });
-  render2();
+const L_SNOW=SV(flakes(34,13,2,.85));
+$('scene').innerHTML=[['back',L_BACK,6],['house',L_HOUSE,16],['front',L_FRONT,28],['snow',L_SNOW,38]].map(([n,s,k])=>`<div class="layer" data-k="${k}">${s}</div>`).join('');
+
+/* 3D-Kippen */
+const scn=$('scene'),layers=[...scn.querySelectorAll('.layer')];
+const red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tx0=0,ty0=0,last=0;
+function tilt(x,y){scn.style.transform=`rotateY(${x*7}deg) rotateX(${-y*5}deg)`;layers.forEach(l=>{const k=+l.dataset.k;l.style.transform=`translate3d(${-x*k}px,${-y*k*.6}px,0)`})}
+if(!red){
+ const mv=(cx,cy)=>{const r=scn.getBoundingClientRect();tx0=Math.max(-1,Math.min(1,(cx-r.left)/r.width*2-1));ty0=Math.max(-1,Math.min(1,(cy-r.top)/r.height*2-1));last=Date.now();tilt(tx0,ty0)};
+ window.addEventListener('pointermove',e=>mv(e.clientX,e.clientY));
+ scn.addEventListener('touchmove',e=>{const t=e.touches[0];mv(t.clientX,t.clientY)},{passive:true});
+ setInterval(()=>{if(Date.now()-last>2500){const t=Date.now()/1000;tilt(Math.sin(t*.6)*.6,Math.sin(t*.4)*.4)}},120);
+}
+
+/* Datum */
+const now=new Date(),mo=now.getMonth();
+const today=mo===11?now.getDate():(mo<6&&now.getFullYear()>2026?25:0);
+const free=n=>n<=today;
+const pad=n=>String(n).padStart(2,'0');
+function countdown(){
+  const n=new Date();let tgt,lab,btn='';
+  if(today===0){tgt=new Date(n.getFullYear(),11,1);lab='Bis zum ersten Türchen'}
+  else if(today<24){tgt=new Date(n.getFullYear(),11,today+1);lab='Nächstes Türchen in';btn=`<button class="cta" id="cta">Türchen ${today} öffnen</button>`}
+  else if(today===24){$('cd').innerHTML='<button class="cta" id="cta">Türchen 24 öffnen</button>';return}
+  else{$('cd').innerHTML='<span class="lab">Frohe Weihnachten! Alle Türchen sind offen.</span>';return}
+  let s=Math.max(0,Math.floor((tgt-n)/1000));const d=Math.floor(s/86400);s%=86400;
+  const T=[[d,'Tage'],[Math.floor(s/3600),'Std'],[Math.floor(s%3600/60),'Min'],[s%60,'Sek']].filter((v,i)=>i||v[0]>0);
+  $('cd').innerHTML=(btn?btn:'')+`<span class="lab">${lab}</span>`+T.map(([v,l])=>`<div class="tile">${pad(v)}<small>${l}</small></div>`).join('');
+}
+countdown();setInterval(countdown,1000);
+$('cd').addEventListener('click',e=>{if(e.target.id!=='cta')return;const b=grid.querySelector(`[data-n="${today}"]`);if(b){b.scrollIntoView({block:'center'});setTimeout(()=>b.click(),450)}});
+
+/* Raster */
+const grid=$('grid');
+const lockSvg='<svg class="lock" viewBox="0 0 16 16"><rect x="2" y="7" width="12" height="8" rx="2" fill="#fff"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+const bowSvg='<svg class="bow" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C18 2 4 6 6 16s16 8 24 4z" fill="currentColor"/><path d="M30 20C42 2 56 6 54 16S38 24 30 20z" fill="currentColor"/><path d="M28 22l-10 16 6-2 4 4 2-18zM32 22l10 16-6-2-4 4-2-18z" fill="currentColor"/><path d="M12 12q6-4 12 4M48 12q-6-4-12 4" stroke="#0003" stroke-width="2" fill="none"/><circle cx="30" cy="20" r="6" fill="currentColor"/><circle cx="30" cy="20" r="6" fill="#0002"/></svg>';
+const colOf=n=>COLS[ORDER.indexOf(n)%COLS.length];
+function render(){
+  grid.innerHTML=ORDER.map((n,i)=>{
+    const d=D[n-1],o=st.open.includes(n),c=COLS[i%COLS.length],rb=c[0]==='#f5b301'?'#e2463c':(i%2?'#fff':'#ffd66b');
+    return `<button class="door p${i%4}${o?' open was':''}${n===today&&!o?' today':''}" data-n="${n}" style="--c:${c[0]};--l:${c[1]};--d:${c[2]};--rb:${rb}" aria-label="Türchen ${n}${o?', offen: '+d[1]:''}">`+
+      `<span class="box"><span class="in${st.done.includes(n)?' done':''}">${ic(n)}<small>${d[1]}</small><span class="ok">✓</span></span>`+
+      `<span class="lid"><span class="f"><span class="rv"></span><span class="rh"></span>${bowSvg}<span class="tag">${n}</span>${free(n)?'':lockSvg}</span><span class="b"></span></span></span></button>`;
+  }).join('');
+  $('cOpen').textContent=st.open.length;$('cDone').textContent=st.done.length;
+  const f=$('fill');f.style.width=Math.min(100,st.sus)+'%';f.classList.toggle('hot',st.sus>=60);
+}
+const msg=t=>$('msg').textContent=t;
+if(today===0)msg('Mogli stellt schon mal den Wecker auf 6 Uhr.');
+else if(today<=24)msg(`Heute ist Türchen ${today} dran – es wackelt schon.`);
+else msg('Frohe Weihnachten! Alle Türchen sind offen.');
+
+/* Ton */
+let ac;
+function tone(f,t,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,ac.currentTime+t);g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.18,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)}catch(e){}}
+const jingle=()=>[659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,i)=>f&&tone(f,i*.12,.18));
+function meow(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(500,t);o.frequency.linearRampToValueAtTime(900,t+.15);o.frequency.linearRampToValueAtTime(420,t+.5);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.6)}catch(e){}}
+
+/* Konfetti */
+function confetti(el){
+  if(red||!document.body.animate)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const cs=['#ef4444','#ffd66b','#22a06b','#3b82f6','#ec4899','#fff','#8b5cf6'];
+  for(let i=0;i<34;i++){const p=document.createElement('div');p.className='cf';p.style.left=cx+'px';p.style.top=cy+'px';p.style.background=cs[i%cs.length];document.body.appendChild(p);
+   const a=Math.random()*Math.PI*2,v=80+Math.random()*160,dx=Math.cos(a)*v,dy=Math.sin(a)*v-120;
+   const an=p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+260}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.6,.4,1)'});
+   an.onfinish=()=>p.remove()}
+}
+
+/* Dialog */
+const dlg=$('dlg'),card=$('card');
+let lastN=null;
+function close(){dlg.classList.remove('on');if(lastN){const b=grid.querySelector(`[data-n="${lastN}"]`);b&&b.focus()}}
+function show(n){
+  const d=D[n-1],dn=st.done.includes(n),c=colOf(n);lastN=n;
+  card.innerHTML=`<div class="art" style="--c:${c[0]}">${ic(n)}<div class="fc">${face(d[0])}</div><div class="dn">${n}. Dez</div></div><div class="who">${P[d[0]].n}</div><h2 id="dT">${d[1]}</h2><p>${d[2]}</p><div class="task"><b>Familien-Aufgabe</b><br>${d[3]}</div>`+
+   `<div class="btns"><button class="b2 main" id="bDone">${dn?'Doch nicht erledigt':'Aufgabe erledigt'}</button><button class="b2" id="bX">Schließen</button></div>`;
+  dlg.classList.add('on');
+  $('bX').onclick=close;
+  $('bDone').onclick=()=>{if(dn)st.done=st.done.filter(x=>x!==n);else{st.done.push(n);jingle();confetti($('bDone'))}save();render();show(n)};
+  $('bX').focus();
+}
+const PETZE=[['Nia','Nia: „MIAU! Hab alles gesehen! Und ich hab HUNGER!“'],['Nelli','Nelli faucht. Das heißt: Ich sag’s R.'],['Nala','Nala miaut laut … in die falsche Richtung. Glück gehabt.'],['Mogli','Mogli wacht auf und miaut. Es ist nicht mal 6 Uhr!']];
+function locked(n){
+  lastN=n;const c=colOf(n);
+  if(st.peek){
+    card.innerHTML=`<div class="art" style="--c:${c[0]}"><svg viewBox="0 0 100 100">${inner('Nelli')}</svg><div class="dn">${n}. Dez</div></div><div class="who">Türchen ${n}</div><h2 id="dT">Die Katzen passen auf!</h2><p>Du hast schon einmal heimlich geguckt – bei Türchen ${st.peek}. Mehr gibt es nicht: Nelli sitzt jetzt vor dem Kalender und faucht. Dieses Türchen geht erst am ${n}. Dezember auf.</p><div class="btns"><button class="b2 main" id="bX">Okay, ich warte</button></div>`;
+    dlg.classList.add('on');$('bX').onclick=close;$('bX').focus();return}
+  card.innerHTML=`<div class="art" style="--c:${c[0]}"><svg viewBox="0 0 100 100">${inner('Mogli')}</svg><div class="dn">${n}. Dez</div></div><div class="who">Türchen ${n}</div><h2 id="dT">Noch zu!</h2><p>Dieses Türchen ist erst am ${n}. Dezember dran. Natürlich könntest du heimlich gucken … aber das geht nur ein einziges Mal. Und die Katzen sehen alles.</p>`+
+   `<div class="btns"><button class="b2 red" id="bPeek">Heimlich gucken</button><button class="b2" id="bX">Brav warten</button></div>`;
+  dlg.classList.add('on');
+  $('bX').onclick=()=>{msg('Brav! S: „Oh, ihr wartet? Dann hab ich ja meine Ruhe.“');close()};
+  $('bPeek').onclick=()=>{
+    const p=PETZE[Math.floor(Math.random()*4)];meow();
+    st.sus=p[0]==='Nala'?35:90;st.peek=n;
+    msg(p[1]+' Mehr Vorgucken geht nicht.');if(!st.open.includes(n))st.open.push(n);save();close();const bb=grid.querySelector(`[data-n="${n}"]`);bb.classList.add('open');
+    setTimeout(()=>{render();show(n)},900);
+  };
+  $('bPeek').focus();
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.door');if(!b)return;const n=+b.dataset.n;
+  if(st.open.includes(n)){show(n);return}
+  if(!free(n)){locked(n);return}
+  st.open.push(n);save();b.classList.remove('today');b.classList.add('open');jingle();confetti(b);setTimeout(()=>{render();show(n)},900);
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))close()});
+render();
 }
 </script>
-</body></html>
+</body>
+</html>
