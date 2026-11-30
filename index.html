@@ -146,6 +146,43 @@ button.b2:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .mcb svg{width:72%;height:72%}
 .mc.flip .mcf{transform:rotateY(-180deg)}.mc.flip .mcb{transform:rotateY(0)}
 @media(max-width:600px){.game{height:300px}}
+.wx{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow:hidden;
+ background:radial-gradient(600px 420px at 50% 55%,#ffd66b33,transparent 70%),radial-gradient(900px 600px at 20% 10%,#5b2a7a88,transparent),linear-gradient(#141b45,#0a0e26);transition:opacity .8s}
+.wx.bye{opacity:0;pointer-events:none}
+.wx .wst{margin:0;font:700 clamp(30px,7vw,52px)/1.05 Fredoka,sans-serif;color:var(--glow);text-shadow:2px 2px 0 #e2463c,4px 4px 0 #b02a22,6px 8px 12px #000a}
+.wx .whint{margin:12px 0 26px;font:600 18px Fredoka,sans-serif;color:#fff;background:#ffffff1f;padding:6px 16px;border-radius:999px;animation:hp 1.6s ease-in-out infinite}
+@keyframes hp{50%{transform:scale(1.06)}}
+.gift{position:relative;margin-top:clamp(40px,9vh,80px);outline:none;width:min(78vw,340px);cursor:pointer;transform:perspective(900px) rotateX(10deg);animation:gw 3s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes gw{0%,80%,100%{rotate:0deg}84%{rotate:-3deg}88%{rotate:3deg}92%{rotate:-2deg}}
+.gbody{position:relative;z-index:2;height:calc(min(78vw,340px)*.78);border-radius:0 0 14px 14px;box-shadow:0 14px 0 #7a1d17,0 30px 40px #000b;overflow:hidden}
+.kraft{position:absolute;top:0;right:0;bottom:0;left:0;background:repeating-linear-gradient(90deg,#c98a4b 0 18px,#bf8044 18px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6b3a1f}
+.kraft b{font:700 clamp(22px,6vw,32px)/1 Fredoka,sans-serif;border:4px solid #6b3a1f;padding:6px 12px;border-radius:8px;transform:rotate(-6deg);opacity:.85}
+.kraft small{font:600 13px Fredoka,sans-serif;margin-top:12px;opacity:.8}
+.pc{position:absolute;transition:transform .9s cubic-bezier(.2,.7,.4,1),opacity .9s;box-shadow:inset 0 0 0 1px #0001}
+.paper{background:radial-gradient(circle,#ffd66b 0 4px,transparent 5px) 0 0/40px 40px,radial-gradient(circle,#ffffff80 0 2px,transparent 3px) 20px 20px/40px 40px,#e2463c}
+.wrv,.wrh{position:absolute;background:linear-gradient(90deg,#ffe48f,#ffc53d,#ffe48f);box-shadow:0 0 0 1px #0002;transition:transform .8s cubic-bezier(.5,0,.6,1)}
+.wrv{top:0;bottom:0;left:calc(50% - 14px);width:28px}
+.wrh{left:0;right:0;top:calc(50% - 14px);height:28px;background:linear-gradient(#ffe48f,#ffc53d,#ffe48f)}
+.gift.s2 .wrv{transform:translateY(110%)}.gift.s2 .wrh{transform:translateX(-110%)}
+.glid{position:relative;z-index:3;height:calc(min(78vw,340px)*.22);margin:0 -4%;border-radius:12px;box-shadow:0 8px 0 #9c241d,0 12px 14px #0006;transition:transform 1s cubic-bezier(.2,.8,.3,1),opacity 1s}
+.glid .wrv{left:calc(50% - 14px)}
+.gift.s2 .glid .wrv{transform:translateY(-140%);opacity:0;transition:transform .8s,opacity .5s}
+.gbow{position:absolute;left:50%;bottom:72%;width:58%;transform:translateX(-50%);color:#ffd66b;filter:drop-shadow(0 6px 4px #0006);transition:transform .8s cubic-bezier(.4,-.4,.6,1),opacity .8s;z-index:4}
+.gift.s2 .gbow{transform:translate(-50%,-160px) rotate(200deg) scale(1.3);opacity:0}
+.gift.s4 .glid{transform:translate(30%,-170%) rotate(28deg);opacity:0}
+.gtag{position:absolute;right:-14px;top:26%;z-index:5;background:#fffdf6;color:#2a1d3a;padding:6px 10px 6px 14px;border-radius:6px 12px 12px 6px;font:700 14px/1.1 Fredoka,sans-serif;transform-origin:left center;animation:tg 2.4s ease-in-out infinite;box-shadow:0 4px 0 #0003}
+.gtag small{font-weight:600;font-size:11px;color:#8a7fa6}
+@keyframes tg{50%{transform:rotate(8deg)}}
+.mog{position:absolute;left:50%;bottom:20%;width:44%;transform:translate(-50%,0);transition:transform .8s cubic-bezier(.3,1.6,.5,1) .25s;z-index:1}
+.mog .say{opacity:0;transition:opacity .3s .9s}.gift.s4 .mog .say{opacity:1}
+.mog .say{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#e2463c;font:700 15px Fredoka,sans-serif;padding:5px 10px;border-radius:12px}
+.gift.s4 .mog{transform:translate(-50%,-112%)}
+.rays{position:absolute;left:50%;top:40%;width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;background:repeating-conic-gradient(#ffd66b55 0 8deg,transparent 8deg 20deg);opacity:0;transform:scale(.3);transition:opacity .6s,transform 1.4s;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
+.wx.s4 .rays{opacity:1;transform:scale(1) rotate(30deg)}
+.wskip{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#ffffff1a;color:var(--mut);font:600 14px Fredoka,sans-serif;cursor:pointer}
+.wrap.reveal{animation:rv 1s cubic-bezier(.3,.8,.3,1.1)}
+@keyframes rv{from{transform:scale(.9);opacity:0}}
+.rewrap{background:none;border:0;color:var(--glow);font:600 13px Fredoka,sans-serif;cursor:pointer;text-decoration:underline;padding:6px}
 @media(max-width:600px){.scene{aspect-ratio:4/3}.tile{min-width:54px;font-size:24px}.grid{gap:14px 10px}.art{height:160px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -170,7 +207,7 @@ button.b2:focus-visible{outline:3px solid #fff;outline-offset:2px}
   </div>
 
   <div class="grid" id="grid"></div>
-  <p class="foot">Türchen öffnen sich ab dem jeweiligen Dezembertag. Gespeichert wird nur in diesem Browser.</p>
+  <p class="foot">Türchen öffnen sich ab dem jeweiligen Dezembertag. Gespeichert wird nur in diesem Browser.<br><button class="rewrap" id="rewrap">Nochmal einpacken und auspacken</button></p>
 </div>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="card" id="card"></div></div>
@@ -508,7 +545,38 @@ grid.addEventListener('click',e=>{
 });
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))close()});
+/* Auspacken */
+function rip(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const len=Math.floor(ac.sampleRate*.28),buf=ac.createBuffer(1,len,ac.sampleRate),dd=buf.getChannelData(0);for(let i=0;i<len;i++)dd[i]=(Math.random()*2-1)*(1-i/len)*(Math.random()<.4?1:.25);const s=ac.createBufferSource();s.buffer=buf;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=1400;const g=ac.createGain();g.gain.value=.4;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
+function startUnwrap(){
+  const old=$('wx');if(old)old.remove();
+  const x=document.createElement('div');x.className='wx';x.id='wx';x.setAttribute('role','dialog');x.setAttribute('aria-label','Adventskalender auspacken');
+  x.innerHTML=`<div class="rays"></div><h2 class="wst">Ein Geschenk für euch!</h2><p class="whint" id="whint">Tippe auf die Schleife</p>
+   <div class="gift" id="gift" role="button" tabindex="0" aria-label="Geschenk auspacken">
+    <div class="glid paper"><span class="wrv"></span>${bowSvg.replace('class="bow"','class="gbow"')}</div>
+    <div class="mog"><svg viewBox="0 0 100 100">${inner('Mogli')}</svg><span class="say">MIAU! Endlich Advent!</span></div>
+    <div class="gbody"><div class="kraft"><b>FAMILY CHAOS</b><small>Nicht vor dem 1. Dezember öffnen!</small></div><div id="pcs"></div><span class="wrv"></span><span class="wrh"></span></div>
+    <div class="gtag">Für T, M, S &amp; R<br><small>Adventskalender</small></div>
+   </div><button class="wskip" id="wskip">Überspringen</button>`;
+  document.body.appendChild(x);document.body.style.overflow='hidden';
+  const gift=$('gift'),body=gift.querySelector('.gbody'),pcs=$('pcs'),hint=$('whint');
+  const W=body.clientWidth,H=body.clientHeight,cols=3,rows=3,pieces=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const p=document.createElement('div');p.className='pc paper';const l=Math.floor(c*W/cols),t=Math.floor(r*H/rows),w=Math.ceil(W/cols)+1,h=Math.ceil(H/rows)+1;
+    p.style.cssText=`left:${l}px;top:${t}px;width:${w}px;height:${h}px;background-position:${-l}px ${-t}px,${20-l}px ${20-t}px,0 0`;pcs.appendChild(p);pieces.push(p)}
+  let step=1;
+  const finish=()=>{st.unwrapped=true;save();x.classList.add('bye');document.body.style.overflow='';const w=document.querySelector('.wrap');w.classList.remove('reveal');void w.offsetWidth;w.classList.add('reveal');setTimeout(()=>x.remove(),850)};
+  const act=()=>{
+    if(step===1){step=2;gift.classList.add('s2');tone(523,0,.12);tone(784,.12,.15);hint.textContent='Jetzt das Papier abreißen! Tippe aufs Geschenk.';return}
+    if(step===2){const left=pieces.filter(p=>!p.dataset.gone);if(!left.length)return;const p=left[Math.floor(Math.random()*left.length)];p.dataset.gone=1;rip();
+      p.style.transform=`translate(${rnd(-260,260)}px,${rnd(-320,-120)}px) rotate(${rnd(-160,160)}deg) scale(${rnd(.5,.9)})`;p.style.opacity=0;
+      const rest=left.length-1;hint.textContent=rest?`Weiter reißen! Noch ${rest} Stück`:'Und jetzt: Deckel auf!';if(!rest)step=3;return}
+    if(step===3){step=4;gift.classList.add('s4');x.classList.add('s4');gift.style.animation='none';hint.textContent='Frohe Adventszeit!';jingle();meow();confetti(gift);setTimeout(()=>confetti(gift),400);setTimeout(finish,2300)}
+  };
+  gift.addEventListener('click',act);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+  $('wskip').onclick=finish;gift.focus();
+}
 render();
+if(!st.unwrapped)startUnwrap();
+document.getElementById('rewrap').onclick=()=>{st.unwrapped=false;save();window.scrollTo(0,0);startUnwrap()};
 }
 </script>
 </body>
