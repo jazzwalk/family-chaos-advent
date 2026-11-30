@@ -70,6 +70,7 @@ h1 .sp{display:inline-block;width:.3em}
 .rh{left:0;right:0;top:calc(50% - 8px);height:16px}
 .bow{position:absolute;left:50%;top:50%;width:58%;transform:translate(-50%,-62%);color:var(--rb);filter:drop-shadow(0 3px 2px #0005)}
 .tag{position:absolute;left:7%;top:7%;min-width:40%;padding:3px 6px 2px;background:#fffdf6;color:#2a1d3a;border-radius:10px;font:700 clamp(22px,4.4vw,34px)/1 Fredoka,sans-serif;transform:rotate(-9deg);box-shadow:0 3px 0 #0003,inset 0 0 0 2px #e8dcc4;text-align:center}
+.paw{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;background:#fffdf6;box-shadow:0 2px 0 #0003;padding:4px}
 .lock{position:absolute;bottom:8px;right:9px;width:18px;height:18px;opacity:.85;filter:drop-shadow(0 1px 1px #0006)}
 .door.open .lid{transform:rotateY(-108deg);opacity:0;transition:transform .85s cubic-bezier(.3,.8,.3,1.15),opacity .35s .55s}
 .door.was .lid{display:none}
@@ -110,6 +111,41 @@ button.b2:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes rise{from{transform:translate(0,0);opacity:.7}to{transform:translate(16px,-60px);opacity:0}}
 .aur{animation:aur 9s ease-in-out infinite alternate}
 @keyframes aur{to{transform:translateX(-40px) scaleY(1.15)}}
+.mg{position:absolute;top:-9px;left:-9px;padding:3px 8px 3px 6px;border-radius:999px;background:#ffd66b;color:#2a1600;font:700 12px Fredoka,sans-serif;box-shadow:0 3px 0 #b7790a;display:flex;align-items:center;gap:4px}
+.mg svg{width:16px;height:16px}
+.gbox{margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,#ffd66b33,#ec489933);box-shadow:inset 0 0 0 2px #ffd66b66;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.gbox b{font:600 16px Fredoka,sans-serif;color:var(--glow)}
+.ghud{display:flex;justify-content:space-between;font:600 16px Fredoka,sans-serif;margin:6px 0 8px;color:var(--glow)}
+.game{position:relative;height:330px;border-radius:18px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;background:radial-gradient(circle at 50% 30%,#ffffff40,transparent 65%),var(--c);box-shadow:inset 0 -6px 0 #0002}
+.game.shake{animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gover{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0b1029cc;text-align:center;padding:16px;z-index:5}
+.gbig{font:700 30px/1.1 Fredoka,sans-serif;color:#fff}
+.brick{position:absolute;width:60px;height:32px;border:0;border-radius:4px;cursor:pointer;box-shadow:inset 0 -6px 0 #0003,0 4px 6px #0005;transition:transform .2s,opacity .2s;animation:pin .2s}
+.brick::before{content:"";position:absolute;top:-8px;left:9px;width:13px;height:9px;border-radius:3px 3px 0 0;background:currentColor;box-shadow:28px 0 0 currentColor;filter:brightness(1.15)}
+.brick.pop{transform:scale(1.5);opacity:0}
+.brick.aua{opacity:.4}.brick.aua::after{content:"AUA!";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:700 16px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 #c0392b}
+@keyframes pin{from{transform:scale(0)}}
+.basket{position:absolute;left:0;bottom:10px;width:84px;height:44px;border-radius:6px 6px 12px 12px;background:repeating-linear-gradient(90deg,#c98a4b 0 12px,#b5763a 12px 14px);box-shadow:0 -5px 0 #a86d34 inset,0 6px 10px #0006}
+.orn,.fbrick{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;box-shadow:inset -5px -6px 0 #0002,inset 5px 5px 0 #ffffff55}
+.orn::before{content:"";position:absolute;left:11px;top:-6px;width:10px;height:7px;border-radius:2px;background:#ffd66b}
+.fbrick{border-radius:4px;height:22px;width:34px;background:#e2463c;box-shadow:inset 0 -4px 0 #0003}
+.fbrick::before{content:"";position:absolute;top:-6px;left:5px;width:9px;height:7px;border-radius:2px;background:#e2463c;box-shadow:15px 0 #e2463c}
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;height:100%}
+.hole{position:relative;border:0;border-radius:14px;background:#0003;box-shadow:inset 0 6px 10px #0005;overflow:hidden;cursor:pointer;color:#fff;font:inherit}
+.hole small{position:absolute;left:0;right:0;bottom:4px;font:600 12px Fredoka,sans-serif;z-index:2;text-shadow:0 1px 2px #000}
+.hole .pk{position:absolute;left:50%;bottom:-80%;width:70%;transform:translateX(-50%);transition:bottom .15s}
+.hole .pk svg{width:100%;height:auto}
+.hole.up .pk{bottom:14px}
+.hole.yay{box-shadow:inset 0 0 0 4px #ffd66b}.hole.fau{box-shadow:inset 0 0 0 4px #e2463c}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;height:100%}
+.mc{position:relative;border:0;padding:0;background:none;cursor:pointer;perspective:500px}
+.mcb,.mcf{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:12px;display:flex;align-items:center;justify-content:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .35s}
+.mcf{background:repeating-linear-gradient(45deg,#e2463c 0 8px,#ff8a8a 8px 16px);box-shadow:inset 0 0 0 3px #ffd66b,0 4px 0 #a82727}
+.mcb{background:#fffdf6;transform:rotateY(180deg);box-shadow:0 4px 0 #c9bfa8}
+.mcb svg{width:72%;height:72%}
+.mc.flip .mcf{transform:rotateY(-180deg)}.mc.flip .mcb{transform:rotateY(0)}
+@media(max-width:600px){.game{height:300px}}
 @media(max-width:600px){.scene{aspect-ratio:4/3}.tile{min-width:54px;font-size:24px}.grid{gap:14px 10px}.art{height:160px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -298,6 +334,7 @@ if(!red){
 const now=new Date(),mo=now.getMonth();
 const today=mo===11?now.getDate():(mo<6&&now.getFullYear()>2026?25:0);
 const free=n=>n<=today;
+st.open=st.open.filter(n=>free(n));
 const pad=n=>String(n).padStart(2,'0');
 function countdown(){
   const n=new Date();let tgt,lab,btn='';
@@ -315,14 +352,16 @@ $('cd').addEventListener('click',e=>{if(e.target.id!=='cta')return;const b=grid.
 /* Raster */
 const grid=$('grid');
 const lockSvg='<svg class="lock" viewBox="0 0 16 16"><rect x="2" y="7" width="12" height="8" rx="2" fill="#fff"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+const pawSvg='<svg class="paw" viewBox="0 0 20 20" aria-label="schon geguckt"><ellipse cx="10" cy="13" rx="5" ry="4" fill="#e2463c"/><circle cx="4.5" cy="8" r="2" fill="#e2463c"/><circle cx="8" cy="5" r="2" fill="#e2463c"/><circle cx="12" cy="5" r="2" fill="#e2463c"/><circle cx="15.5" cy="8" r="2" fill="#e2463c"/></svg>';
+const padSvg='<svg viewBox="0 0 24 16"><rect x="1" y="2" width="22" height="12" rx="6" fill="#2a1600"/><path d="M6 6v4M4 8h4" stroke="#ffd66b" stroke-width="1.8"/><circle cx="16" cy="7" r="1.5" fill="#ffd66b"/><circle cx="19" cy="9" r="1.5" fill="#ffd66b"/></svg>';
 const bowSvg='<svg class="bow" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C18 2 4 6 6 16s16 8 24 4z" fill="currentColor"/><path d="M30 20C42 2 56 6 54 16S38 24 30 20z" fill="currentColor"/><path d="M28 22l-10 16 6-2 4 4 2-18zM32 22l10 16-6-2-4 4-2-18z" fill="currentColor"/><path d="M12 12q6-4 12 4M48 12q-6-4-12 4" stroke="#0003" stroke-width="2" fill="none"/><circle cx="30" cy="20" r="6" fill="currentColor"/><circle cx="30" cy="20" r="6" fill="#0002"/></svg>';
 const colOf=n=>COLS[ORDER.indexOf(n)%COLS.length];
 function render(){
   grid.innerHTML=ORDER.map((n,i)=>{
     const d=D[n-1],o=st.open.includes(n),c=COLS[i%COLS.length],rb=c[0]==='#f5b301'?'#e2463c':(i%2?'#fff':'#ffd66b');
     return `<button class="door p${i%4}${o?' open was':''}${n===today&&!o?' today':''}" data-n="${n}" style="--c:${c[0]};--l:${c[1]};--d:${c[2]};--rb:${rb}" aria-label="Türchen ${n}${o?', offen: '+d[1]:''}">`+
-      `<span class="box"><span class="in${st.done.includes(n)?' done':''}">${ic(n)}<small>${d[1]}</small><span class="ok">✓</span></span>`+
-      `<span class="lid"><span class="f"><span class="rv"></span><span class="rh"></span>${bowSvg}<span class="tag">${n}</span>${free(n)?'':lockSvg}</span><span class="b"></span></span></span></button>`;
+      `<span class="box"><span class="in${st.done.includes(n)?' done':''}">${ic(n)}<small>${d[1]}</small><span class="ok">✓</span>${GAMES[n]?`<span class="mg">${padSvg}Spiel</span>`:''}</span>`+
+      `<span class="lid"><span class="f"><span class="rv"></span><span class="rh"></span>${bowSvg}<span class="tag">${n}</span>${free(n)?'':lockSvg}${st.peek===n&&!free(n)?pawSvg:''}</span><span class="b"></span></span></span></button>`;
   }).join('');
   $('cOpen').textContent=st.open.length;$('cDone').textContent=st.done.length;
   const f=$('fill');f.style.width=Math.min(100,st.sus)+'%';f.classList.toggle('hot',st.sus>=60);
@@ -347,16 +386,99 @@ function confetti(el){
    an.onfinish=()=>p.remove()}
 }
 
+/* Minispiele */
+const GAMES={
+ 2:{name:'Lego-Blitz',info:'Tippe die Legosteine weg, bevor R barfuß drauftritt! Du hast 20 Sekunden.',unit:'Steine',hi:1,run:legoGame},
+ 9:{name:'Kugel-Fang',info:'Nelli jagt Nia durch den Baum – fang die fallenden Kugeln mit der Kiste! Aber keine Legosteine fangen. Drei Fehler und Schluss. Finger oder Pfeiltasten bewegen die Kiste.',unit:'Kugeln',hi:1,run:catchGame},
+ 16:{name:'Wo ist Fuffi?',info:'Fuffi guckt überall kurz raus. Tippe schnell auf Fuffi – aber nicht auf Nelli, die faucht! 25 Sekunden.',unit:'Punkte',hi:1,run:fuffiGame},
+ 22:{name:'Baum-Memory',info:'Finde alle Paare unter dem Weihnachtsbaum. Je weniger Züge, desto besser.',unit:'Züge',hi:0,run:memoryGame}
+};
+let gstop=null;
+function stopGame(){if(gstop){gstop();gstop=null}}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function gover(ga,html,label,cb){const o=document.createElement('div');o.className='gover';o.innerHTML=html+`<button class="b2 main">${label}</button>`;ga.appendChild(o);const b=o.querySelector('button');b.onclick=()=>{o.remove();cb()};b.focus()}
+function openGame(n){
+  stopGame();const g=GAMES[n],c=colOf(n);st.best=st.best||{};lastN=n;
+  card.innerHTML=`<div class="who">Minispiel · Türchen ${n}</div><h2 id="dT">${g.name}</h2><p>${g.info}</p><div class="ghud"><span id="gs"></span><span id="gt"></span></div><div class="game" id="ga" style="--c:${c[0]}"></div><div class="btns"><button class="b2" id="bBack">Zurück zum Türchen</button></div>`;
+  dlg.classList.add('on');
+  const ga=$('ga'),hud=(a,b)=>{$('gs').textContent=a;$('gt').textContent=b};
+  const rec=()=>st.best[n]!=null?`Rekord: ${st.best[n]} ${g.unit}`:'Noch kein Rekord';
+  hud(rec(),'');
+  $('bBack').onclick=()=>{stopGame();show(n)};
+  const start=()=>{ga.innerHTML='';gstop=g.run(ga,hud,score=>{gstop=null;const old=st.best[n];const neu=old==null||(g.hi?score>old:score<old);if(neu){st.best[n]=score;save();jingle()}
+    gover(ga,`<b class="gbig">${score} ${g.unit}</b><span>${neu?'Neuer Rekord!':'Rekord: '+old+' '+g.unit}</span>`,'Nochmal',start)})};
+  gover(ga,`<b class="gbig">${g.name}</b><span>${rec()}</span>`,'Los!',start);
+}
+function legoGame(ga,hud,done){
+  let sc=0,t=20,alive=true;const cs=['#e2463c','#3b82f6','#f5b301','#22a06b','#ec4899','#f97316'];
+  const upd=()=>hud(`${sc} Steine`,`${t} s`);upd();
+  const spawn=()=>{if(!alive)return;const b=document.createElement('button');b.className='brick';b.setAttribute('aria-label','Legostein');
+    const c=cs[Math.floor(Math.random()*cs.length)];b.style.background=c;b.style.color=c;
+    b.style.left=rnd(6,ga.clientWidth-70)+'px';b.style.top=rnd(16,ga.clientHeight-46)+'px';ga.appendChild(b);let hit=false;
+    b.addEventListener('pointerdown',e=>{e.preventDefault();if(hit||!alive)return;hit=true;sc++;tone(880,0,.08);b.classList.add('pop');setTimeout(()=>b.remove(),200);upd()});
+    setTimeout(()=>{if(!hit&&b.parentNode){hit=true;b.classList.add('aua');tone(150,0,.2);setTimeout(()=>b.remove(),500)}},Math.max(900,1600-(20-t)*30))};
+  const si=setInterval(spawn,480),ti=setInterval(()=>{t--;upd();if(t<=0){stop();done(sc)}},1000);
+  function stop(){alive=false;clearInterval(si);clearInterval(ti)}
+  spawn();return stop;
+}
+function catchGame(ga,hud,done){
+  ga.innerHTML='<div class="basket"></div>';const bk=ga.querySelector('.basket');
+  let W=ga.clientWidth,H=ga.clientHeight,x=W/2,sc=0,lives=3,items=[],alive=true,last=performance.now(),sp=0,raf;
+  const cs=['#e2463c','#ffd66b','#3b82f6','#ec4899','#8b5cf6','#22a06b'];
+  const upd=()=>hud(`${sc} Kugeln`,'Leben: '+'♥'.repeat(lives)+'♡'.repeat(3-lives));upd();
+  const mv=e=>{const r=ga.getBoundingClientRect();x=Math.max(40,Math.min(W-40,e.clientX-r.left))};
+  ga.addEventListener('pointermove',mv);ga.addEventListener('pointerdown',mv);
+  const key=e=>{if(e.key==='ArrowLeft'){x=Math.max(40,x-34);e.preventDefault()}if(e.key==='ArrowRight'){x=Math.min(W-40,x+34);e.preventDefault()}};
+  document.addEventListener('keydown',key);
+  function lose(){lives--;tone(150,0,.25);ga.classList.add('shake');setTimeout(()=>ga.classList.remove('shake'),300);upd();if(lives<=0){stop();done(sc)}}
+  function loop(ts){if(!alive)return;const dt=Math.min(.05,(ts-last)/1000);last=ts;sp-=dt;
+    if(sp<=0){sp=Math.max(.45,1.1-sc*.02);const bad=sc>2&&Math.random()<.22;const el=document.createElement('div');el.className=bad?'fbrick':'orn';if(!bad)el.style.background=cs[Math.floor(Math.random()*cs.length)];ga.appendChild(el);items.push({el,x:rnd(24,W-24),y:-30,v:rnd(110,160)+sc*5,bad})}
+    bk.style.transform=`translateX(${x-42}px)`;
+    items=items.filter(it=>{it.y+=it.v*dt;it.el.style.transform=`translate(${it.x-16}px,${it.y}px)`;
+      if(it.y>H-62&&it.y<H-30&&Math.abs(it.x-x)<46){it.el.remove();if(it.bad)lose();else{sc++;tone(700+sc*10,0,.08);upd()}return false}
+      if(it.y>H){it.el.remove();if(!it.bad)lose();return false}return true});
+    raf=requestAnimationFrame(loop)}
+  raf=requestAnimationFrame(loop);
+  function stop(){alive=false;cancelAnimationFrame(raf);document.removeEventListener('keydown',key)}
+  return stop;
+}
+function fuffiGame(ga,hud,done){
+  const spots=['Bett','Schrank','Lego-Kiste','Sofa','Wäschekorb','Kissenburg','Garten','Keller','Bad'];
+  ga.innerHTML='<div class="holes">'+spots.map((s,i)=>`<button class="hole" data-i="${i}"><span class="pk"></span><small>${s}</small></button>`).join('')+'</div>';
+  const holes=[...ga.querySelectorAll('.hole')];let sc=0,t=25,alive=true,cur=-1,who='',hid;
+  const fuffi=`<svg viewBox="0 0 100 100">${IC[15]().replace(/<text[\s\S]*<\/text>/,'')}</svg>`,nelli=`<svg viewBox="0 0 100 100">${inner('Nelli')}</svg>`;
+  const upd=()=>hud(`${sc} Punkte`,`${t} s`);upd();
+  const hide=()=>{if(cur>=0)holes[cur].classList.remove('up');cur=-1};
+  const pop=()=>{if(!alive)return;hide();let i;do{i=Math.floor(Math.random()*9)}while(i===cur);cur=i;who=Math.random()<.24?'N':'F';
+    holes[i].querySelector('.pk').innerHTML=who==='F'?fuffi:nelli;holes[i].classList.add('up');clearTimeout(hid);hid=setTimeout(()=>{hide();pop()},Math.max(650,1150-(25-t)*20))};
+  holes.forEach((h,i)=>h.addEventListener('pointerdown',e=>{e.preventDefault();if(!alive||i!==cur)return;
+    if(who==='F'){sc++;tone(900,0,.08)}else{sc=Math.max(0,sc-2);meow()}h.classList.add(who==='F'?'yay':'fau');setTimeout(()=>h.classList.remove('yay','fau'),300);upd();clearTimeout(hid);hide();hid=setTimeout(pop,260)}));
+  const ti=setInterval(()=>{t--;upd();if(t<=0){stop();done(sc)}},1000);
+  function stop(){alive=false;clearInterval(ti);clearTimeout(hid);hide()}
+  pop();return stop;
+}
+function memoryGame(ga,hud,done){
+  const pics=[1,2,3,9,16,21];const deck=pics.concat(pics).sort(()=>Math.random()-.5);
+  ga.innerHTML='<div class="mem">'+deck.map((p,i)=>`<button class="mc" data-i="${i}" aria-label="Karte"><span class="mcb">${ic(p)}</span><span class="mcf"></span></button>`).join('')+'</div>';
+  const cards=[...ga.querySelectorAll('.mc')];let open=[],moves=0,found=0,lock=false,alive=true;
+  const upd=()=>hud(`${moves} Züge`,`${found}/6 Paare`);upd();
+  cards.forEach((c,i)=>c.addEventListener('click',()=>{if(!alive||lock||c.classList.contains('flip'))return;c.classList.add('flip');tone(600,0,.05);open.push(i);
+    if(open.length===2){moves++;const[a,b]=open;open=[];
+      if(deck[a]===deck[b]){found++;tone(880,0,.1);tone(1100,.1,.12);upd();if(found===6){alive=false;setTimeout(()=>done(moves),500)}}
+      else{lock=true;upd();setTimeout(()=>{cards[a].classList.remove('flip');cards[b].classList.remove('flip');lock=false},750)}}}));
+  return ()=>{alive=false};
+}
+
 /* Dialog */
 const dlg=$('dlg'),card=$('card');
 let lastN=null;
-function close(){dlg.classList.remove('on');if(lastN){const b=grid.querySelector(`[data-n="${lastN}"]`);b&&b.focus()}}
+function close(){stopGame();dlg.classList.remove('on');if(lastN){const b=grid.querySelector(`[data-n="${lastN}"]`);b&&b.focus()}}
 function show(n){
   const d=D[n-1],dn=st.done.includes(n),c=colOf(n);lastN=n;
-  card.innerHTML=`<div class="art" style="--c:${c[0]}">${ic(n)}<div class="fc">${face(d[0])}</div><div class="dn">${n}. Dez</div></div><div class="who">${P[d[0]].n}</div><h2 id="dT">${d[1]}</h2><p>${d[2]}</p><div class="task"><b>Familien-Aufgabe</b><br>${d[3]}</div>`+
+  card.innerHTML=`<div class="art" style="--c:${c[0]}">${ic(n)}<div class="fc">${face(d[0])}</div><div class="dn">${n}. Dez</div></div><div class="who">${P[d[0]].n}</div><h2 id="dT">${d[1]}</h2><p>${d[2]}</p><div class="task"><b>Familien-Aufgabe</b><br>${d[3]}</div>`+(GAMES[n]?`<div class="gbox"><span><b>Minispiel: ${GAMES[n].name}</b><br>${st.best&&st.best[n]!=null?'Rekord: '+st.best[n]+' '+GAMES[n].unit:'Hinter diesem Türchen steckt ein Spiel!'}</span><button class="b2 main" id="bGame">Spielen</button></div>`:'')+
    `<div class="btns"><button class="b2 main" id="bDone">${dn?'Doch nicht erledigt':'Aufgabe erledigt'}</button><button class="b2" id="bX">Schließen</button></div>`;
   dlg.classList.add('on');
-  $('bX').onclick=close;
+  $('bX').onclick=close;if(GAMES[n])$('bGame').onclick=()=>openGame(n);
   $('bDone').onclick=()=>{if(dn)st.done=st.done.filter(x=>x!==n);else{st.done.push(n);jingle();confetti($('bDone'))}save();render();show(n)};
   $('bX').focus();
 }
@@ -364,7 +486,7 @@ const PETZE=[['Nia','Nia: „MIAU! Hab alles gesehen! Und ich hab HUNGER!“'],[
 function locked(n){
   lastN=n;const c=colOf(n);
   if(st.peek){
-    card.innerHTML=`<div class="art" style="--c:${c[0]}"><svg viewBox="0 0 100 100">${inner('Nelli')}</svg><div class="dn">${n}. Dez</div></div><div class="who">Türchen ${n}</div><h2 id="dT">Die Katzen passen auf!</h2><p>Du hast schon einmal heimlich geguckt – bei Türchen ${st.peek}. Mehr gibt es nicht: Nelli sitzt jetzt vor dem Kalender und faucht. Dieses Türchen geht erst am ${n}. Dezember auf.</p><div class="btns"><button class="b2 main" id="bX">Okay, ich warte</button></div>`;
+    card.innerHTML=`<div class="art" style="--c:${c[0]}"><svg viewBox="0 0 100 100">${inner('Nelli')}</svg><div class="dn">${n}. Dez</div></div><div class="who">Türchen ${n}</div><h2 id="dT">Die Katzen passen auf!</h2><p>${st.peek===n?'Hier hast du schon heimlich reingeguckt – jetzt ist es wieder zu.':'Du hast schon einmal heimlich geguckt – bei Türchen '+st.peek+'.'} Mehr gibt es nicht: Nelli sitzt jetzt vor dem Kalender und faucht. Dieses Türchen geht erst am ${n}. Dezember auf.</p><div class="btns"><button class="b2 main" id="bX">Okay, ich warte</button></div>`;
     dlg.classList.add('on');$('bX').onclick=close;$('bX').focus();return}
   card.innerHTML=`<div class="art" style="--c:${c[0]}"><svg viewBox="0 0 100 100">${inner('Mogli')}</svg><div class="dn">${n}. Dez</div></div><div class="who">Türchen ${n}</div><h2 id="dT">Noch zu!</h2><p>Dieses Türchen ist erst am ${n}. Dezember dran. Natürlich könntest du heimlich gucken … aber das geht nur ein einziges Mal. Und die Katzen sehen alles.</p>`+
    `<div class="btns"><button class="b2 red" id="bPeek">Heimlich gucken</button><button class="b2" id="bX">Brav warten</button></div>`;
@@ -373,7 +495,7 @@ function locked(n){
   $('bPeek').onclick=()=>{
     const p=PETZE[Math.floor(Math.random()*4)];meow();
     st.sus=p[0]==='Nala'?35:90;st.peek=n;
-    msg(p[1]+' Mehr Vorgucken geht nicht.');if(!st.open.includes(n))st.open.push(n);save();close();const bb=grid.querySelector(`[data-n="${n}"]`);bb.classList.add('open');
+    msg(p[1]+' Das Türchen ist wieder zu – mehr Vorgucken geht nicht.');save();close();const bb=grid.querySelector(`[data-n="${n}"]`);bb.classList.add('open');
     setTimeout(()=>{render();show(n)},900);
   };
   $('bPeek').focus();
